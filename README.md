@@ -19,11 +19,7 @@ cd ORVEX
 npm install
 ```
 
-Tạo file `.env.local` ở thư mục gốc và thêm API key:
 
-```env
-GEMINI_API_KEY=your_gemini_api_key
-```
 
 Sau đó khởi chạy ứng dụng:
 
