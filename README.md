@@ -9,7 +9,7 @@
 ### Yêu cầu
 
 - Node.js và npm
-- Gemini API key để sử dụng các chức năng cần Gemini
+
 
 ### Cài đặt
 
