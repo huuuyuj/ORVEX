@@ -1,6 +1,0 @@
-{
-  "summary":  "Kế hoạch toàn diện Master 100 Tính năng cho NovaEngine, trong đó đại tu và sửa chữa triệt để hệ thống 2D UI/HUD Canvas không lỗi (ScreenSpaceOverlay & WorldSpace Billboards, 9-slice anchoring, C# NovaUI API an toàn, Edit-mode visual layout gizmo), kết hợp Animation State Machine, Supercharged Shader Graph, Physics Sandbox, và World Building.",
-  "updatedAt":  "2026-12-02T09:55:49.846594151Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}
