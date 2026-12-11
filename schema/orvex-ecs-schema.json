@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 2,
+  "title": "ORVEX Engine ECS Single Source of Truth Schema",
+  "description": "Canonical ECS schema generating TypeScript types/defaults and C++20 structs/JSON serializers.",
+  "enums": {
+    "PrimitiveMeshType": ["Cube", "Sphere", "Plane", "Cylinder", "Capsule", "Terrain", "WaterPlane", "ClothBanner"],
+    "BodyType": ["Static", "Dynamic", "Kinematic"],
+    "ColliderShape": ["Box", "Sphere", "Capsule", "Mesh"],
+    "JointType": ["Distance", "Spring", "Hinge", "Fixed", "BallSocket"],
+    "UICanvasRenderMode": ["ScreenSpaceOverlay", "WorldSpace"],
+    "UIElementKind": [
+      "Panel", "Text", "Image", "Button", "ProgressBar", "RadialProgress",
+      "DialogueBox", "FlexContainer", "GridContainer", "NinePatch",
+      "Slider", "Checkbox", "TextInput", "RichText"
+    ],
+    "UIAnchorPreset": ["TopLeft", "TopCenter", "TopRight", "Center", "BottomLeft", "BottomCenter", "BottomRight"]
+  },
+  "components": [
+    {
+      "key": "transform",
+      "tsName": "TransformComponent",
+      "cppName": "TransformComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "position", "tsField": "position", "cppField": "Position", "type": "vec3", "default": [0, 0, 0] },
+        { "json": "rotation", "tsField": "rotation", "cppField": "RotationEulerDeg", "type": "vec3", "default": [0, 0, 0] },
+        { "json": "scale", "tsField": "scale", "cppField": "Scale", "type": "vec3", "default": [1, 1, 1] }
+      ]
+    },
+    {
+      "key": "meshRenderer",
+      "tsName": "MeshRendererComponent",
+      "cppName": "MeshRendererComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "meshType", "tsField": "meshType", "cppField": "MeshType", "type": "enum:PrimitiveMeshType", "default": "Cube" },
+        { "json": "meshAssetPath", "tsField": "meshAssetPath", "cppField": "MeshAssetPath", "type": "string", "default": "" },
+        { "json": "materialAssetPath", "tsField": "materialAssetPath", "cppField": "MaterialAssetPath", "type": "string", "default": "" },
+        { "json": "albedoTexturePath", "tsField": "albedoTexturePath", "cppField": "AlbedoTexturePath", "type": "string", "default": "" },
+        { "json": "albedoColor", "tsField": "color", "cppField": "AlbedoColor", "type": "vec4", "default": [0.82, 0.84, 0.88, 1.0] },
+        { "json": "metallic", "tsField": "metallic", "cppField": "Metallic", "type": "float", "default": 0.15 },
+        { "json": "roughness", "tsField": "roughness", "cppField": "Roughness", "type": "float", "default": 0.45 },
+        { "json": "clearcoat", "tsField": "clearcoat", "cppField": "Clearcoat", "type": "float", "default": 0.0 },
+        { "json": "castShadows", "tsField": "castShadows", "cppField": "CastShadows", "type": "bool", "default": true },
+        { "json": "receiveShadows", "tsField": "receiveShadows", "cppField": "ReceiveShadows", "type": "bool", "default": true }
+      ]
+    },
+    {
+      "key": "camera",
+      "tsName": "CameraComponent",
+      "cppName": "CameraComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "primary", "tsField": "primary", "cppField": "Primary", "type": "bool", "default": false },
+        { "json": "fov", "tsField": "fov", "cppField": "FieldOfView", "type": "float", "default": 60.0 },
+        { "json": "nearClip", "tsField": "near", "cppField": "NearClip", "type": "float", "default": 0.1 },
+        { "json": "farClip", "tsField": "far", "cppField": "FarClip", "type": "float", "default": 500.0 }
+      ]
+    },
+    {
+      "key": "rigidbody",
+      "tsName": "RigidbodyComponent",
+      "cppName": "RigidbodyComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "bodyType", "tsField": "bodyType", "cppField": "Type", "type": "enum:BodyType", "default": "Dynamic" },
+        { "json": "mass", "tsField": "mass", "cppField": "Mass", "type": "float", "default": 1.0 },
+        { "json": "drag", "tsField": "drag", "cppField": "Drag", "type": "float", "default": 0.05 },
+        { "json": "angularDrag", "tsField": "angularDrag", "cppField": "AngularDrag", "type": "float", "default": 0.15 },
+        { "json": "useGravity", "tsField": "useGravity", "cppField": "UseGravity", "type": "bool", "default": true },
+        { "json": "ccdEnabled", "tsField": "ccdEnabled", "cppField": "CcdEnabled", "type": "bool", "default": false }
+      ]
+    },
+    {
+      "key": "collider",
+      "tsName": "ColliderComponent",
+      "cppName": "ColliderComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "shape", "tsField": "shape", "cppField": "Shape", "type": "enum:ColliderShape", "default": "Box" },
+        { "json": "size", "tsField": "size", "cppField": "Size", "type": "vec3", "default": [1, 1, 1] },
+        { "json": "center", "tsField": "center", "cppField": "Center", "type": "vec3", "default": [0, 0, 0] },
+        { "json": "radius", "tsField": "radius", "cppField": "Radius", "type": "float", "default": 0.5 },
+        { "json": "height", "tsField": "height", "cppField": "Height", "type": "float", "default": 2.0 },
+        { "json": "isTrigger", "tsField": "isTrigger", "cppField": "IsTrigger", "type": "bool", "default": false }
+      ]
+    },
+    {
+      "key": "script",
+      "tsName": "ScriptComponent",
+      "cppName": "ScriptComponent",
+      "coreCxx": true,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "className", "tsField": "className", "cppField": "ClassName", "type": "string", "default": "SpinCube" },
+        { "json": "scriptAssetPath", "tsField": "scriptAssetPath", "cppField": "ScriptAssetPath", "type": "string", "default": "" },
+        { "json": "speed", "tsField": "speed", "cppField": "Speed", "type": "float", "default": 45.0 },
+        { "json": "amplitude", "tsField": "amplitude", "cppField": "Amplitude", "type": "float", "default": 0.5 },
+        { "json": "phaseOffset", "tsField": "phaseOffset", "cppField": "PhaseOffset", "type": "float", "default": 0.0 }
+      ]
+    },
+    {
+      "key": "volumetricFog",
+      "tsName": "VolumetricFogComponent",
+      "cppName": "VolumetricFogComponent",
+      "coreCxx": false,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "density", "tsField": "density", "cppField": "Density", "type": "float", "default": 0.035 },
+        { "json": "scatteringAlbedo", "tsField": "scatteringAlbedo", "cppField": "ScatteringAlbedo", "type": "vec3", "default": [0.72, 0.80, 0.92] },
+        { "json": "anisotropy", "tsField": "anisotropy", "cppField": "Anisotropy", "type": "float", "default": 0.62 },
+        { "json": "maxDistance", "tsField": "maxDistance", "cppField": "MaxDistance", "type": "float", "default": 120.0 }
+      ]
+    },
+    {
+      "key": "fluidEmitter",
+      "tsName": "FluidEmitterComponent",
+      "cppName": "FluidEmitterComponent",
+      "coreCxx": false,
+      "fields": [
+        { "json": "enabled", "tsField": "enabled", "cppField": "Enabled", "type": "bool", "default": true },
+        { "json": "particleCount", "tsField": "particleCount", "cppField": "ParticleCount", "type": "int", "default": 512 },
+        { "json": "restDensity", "tsField": "restDensity", "cppField": "RestDensity", "type": "float", "default": 1000.0 },
+        { "json": "viscosity", "tsField": "viscosity", "cppField": "Viscosity", "type": "float", "default": 0.08 },
+        { "json": "smoothingRadius", "tsField": "smoothingRadius", "cppField": "SmoothingRadius", "type": "float", "default": 0.35 },
+        { "json": "fluidColor", "tsField": "fluidColor", "cppField": "FluidColor", "type": "vec4", "default": [0.16, 0.58, 0.95, 0.85] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "uuid": "35c11675-6773-4010-b647-ab99dfa93507",
+  "category": "Script",
+  "importedAt": "2026-12-02T10:20:05.661Z",
+  "filterMode": "Bilinear",
+  "srgb": true,
+  "compression": "KTX2_Basis",
+  "generateMipmaps": true,
+  "maxTextureSize": 2048,
+  "generateColliders": false,
+  "scaleFactor": 1,
+  "optimizeMesh": false,
+  "generateLods": false,
+  "lod1Ratio": 0.5,
+  "lod2Ratio": 0.25,
+  "addressableAddress": "Scripts/TriggerBeacon",
+  "addressableLabels": [
+    "script"
+  ],
+  "bundleName": "core-assets.orvexbundle"
+}

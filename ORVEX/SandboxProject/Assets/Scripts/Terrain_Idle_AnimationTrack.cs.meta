@@ -1,0 +1,21 @@
+{
+  "uuid": "8a2e22d4-76c7-4faa-bf8e-84d99d4bc79e",
+  "category": "Script",
+  "importedAt": "2026-11-23T11:40:00.847Z",
+  "filterMode": "Bilinear",
+  "srgb": true,
+  "compression": "KTX2_Basis",
+  "generateMipmaps": true,
+  "maxTextureSize": 2048,
+  "generateColliders": false,
+  "scaleFactor": 1,
+  "optimizeMesh": false,
+  "generateLods": false,
+  "lod1Ratio": 0.5,
+  "lod2Ratio": 0.25,
+  "addressableAddress": "Scripts/Terrain_Idle_AnimationTrack",
+  "addressableLabels": [
+    "script"
+  ],
+  "bundleName": "core-assets.orvexbundle"
+}

@@ -1,0 +1,231 @@
+import React, { useEffect, useState } from 'react';
+import { CSharpDiagnostic, CSharpRuntime } from '../../engine/csharpRuntime';
+import { TerrainBrushSettings } from '../../engine/terrainBrush';
+import {
+  AssetEntry,
+  ComponentKey,
+  EntityData,
+  EnvironmentSettings,
+  PrefabOverrideEntry,
+  ScriptAssetFile,
+  Vec3,
+} from '../../engine/types';
+import type { UiTemplateKitId } from '../../engine/uiLayout';
+
+export interface InspectorPanelProps {
+  entity: EntityData | null;
+  allEntities: EntityData[];
+  environment: EnvironmentSettings;
+  isCoreMode?: boolean;
+  runtimeTimeOfDayHours?: number | null;
+  readOnly: boolean;
+  width?: number;
+  activeTab: 'entity' | 'environment' | 'script';
+  onChangeTab: (tab: 'entity' | 'environment' | 'script') => void;
+  scripts: ScriptAssetFile[];
+  selectedScriptName: string;
+  csharpRuntime: CSharpRuntime;
+  assetEntries?: AssetEntry[];
+  jumpToScriptLine?: { filename: string; line: number; token: number } | null;
+  onOpenTimeline?: () => void;
+  onOpenLightingDebugger?: () => void;
+  onOpenCSharpWorkspace?: (filename?: string) => void;
+  onSelectScriptName: (filename: string) => void;
+  onSaveAndCompileScript: (filename: string, content: string) => {
+    success: boolean;
+    className: string;
+    diagnostics: CSharpDiagnostic[];
+  };
+  onUpdateEntity: (updated: EntityData) => void;
+  onReparentEntity: (childId: string, newParentId: string | null) => void;
+  onUpdateEnvironment: (
+    patchOrUpdater:
+      | Partial<EnvironmentSettings>
+      | ((prev: EnvironmentSettings) => EnvironmentSettings),
+  ) => void;
+  terrainBrush?: TerrainBrushSettings;
+  onChangeTerrainBrush?: (patch: Partial<TerrainBrushSettings>) => void;
+  onRevertPrefab?: (entityId: string) => void;
+  prefabOverrides?: PrefabOverrideEntry[];
+  onApplyPrefabOverride?: (entityId: string, overrideEntry: PrefabOverrideEntry) => void;
+  onRevertPrefabOverride?: (entityId: string, overrideEntry: PrefabOverrideEntry) => void;
+  onCreatePrefabVariant?: (entityId: string) => void;
+  onBakeNavMesh?: () => void;
+  onBakeVoxelGi?: () => void;
+  onBakeLightmaps?: () => void;
+  onSpawnUiTemplate?: (templateId: UiTemplateKitId) => void;
+  className?: string;
+}
+
+export interface ComponentInspectorContext {
+  entity: EntityData;
+  allEntities: EntityData[];
+  readOnly: boolean;
+  commitEntity: (next: EntityData, componentKey?: ComponentKey) => void;
+  removeComponent: (key: ComponentKey) => void;
+  modelAssets: AssetEntry[];
+  textureAssets: AssetEntry[];
+  videoAssets: AssetEntry[];
+  audioAssets: AssetEntry[];
+  scripts: ScriptAssetFile[];
+  selectedScriptName: string;
+  csharpRuntime: CSharpRuntime;
+  terrainBrush?: TerrainBrushSettings;
+  onChangeTerrainBrush?: (patch: Partial<TerrainBrushSettings>) => void;
+  onOpenTimeline?: () => void;
+  onOpenCSharpWorkspace?: (filename?: string) => void;
+  onSelectScriptName: (filename: string) => void;
+  onChangeTab: (tab: 'entity' | 'environment' | 'script') => void;
+  onBakeNavMesh?: () => void;
+  onBakeLightmaps?: () => void;
+  onSpawnUiTemplate?: (templateId: UiTemplateKitId) => void;
+}
+
+export function rgbFloatToHex(rgb: [number, number, number]): string {
+  const toByte = (v: number) =>
+    Math.max(0, Math.min(255, Math.round(v * 255)))
+      .toString(16)
+      .padStart(2, '0');
+  return `#${toByte(rgb[0])}${toByte(rgb[1])}${toByte(rgb[2])}`;
+}
+
+export function hexToRgbFloat(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return [1, 1, 1];
+  return [
+    parseInt(clean.slice(0, 2), 16) / 255,
+    parseInt(clean.slice(2, 4), 16) / 255,
+    parseInt(clean.slice(4, 6), 16) / 255,
+  ];
+}
+
+export const BufferedNumberInput: React.FC<{
+  value: number;
+  disabled?: boolean;
+  step?: number;
+  min?: number;
+  max?: number;
+  decimals?: number;
+  ariaLabel?: string;
+  title?: string;
+  className?: string;
+  onCommit: (next: number) => void;
+}> = ({
+  value,
+  disabled,
+  step = 0.1,
+  min,
+  max,
+  decimals = 3,
+  ariaLabel,
+  title,
+  className,
+  onCommit,
+}) => {
+  const formatVal = (v: number) => String(Number(v.toFixed(decimals)));
+  const [draft, setDraft] = useState<string>(() => formatVal(value));
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!focused) {
+      setDraft(formatVal(value));
+    }
+  }, [value, focused]);
+
+  const clampNum = (n: number) => {
+    let out = n;
+    if (min !== undefined) out = Math.max(min, out);
+    if (max !== undefined) out = Math.min(max, out);
+    return out;
+  };
+
+  return (
+    <input
+      type="number"
+      step={step}
+      min={min}
+      max={max}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      title={title}
+      value={focused ? draft : formatVal(value)}
+      onFocus={() => {
+        setFocused(true);
+        setDraft(formatVal(value));
+      }}
+      onChange={(e) => {
+        const raw = e.target.value;
+        setDraft(raw);
+        if (raw === '' || raw === '-' || raw.endsWith('.')) return;
+        const parsed = parseFloat(raw);
+        if (Number.isFinite(parsed)) {
+          onCommit(clampNum(parsed));
+        }
+      }}
+      onBlur={() => {
+        setFocused(false);
+        const parsed = parseFloat(draft);
+        if (Number.isFinite(parsed)) {
+          const clamped = clampNum(parsed);
+          setDraft(formatVal(clamped));
+          onCommit(clamped);
+        } else {
+          setDraft(formatVal(value));
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          (e.currentTarget as HTMLInputElement).blur();
+        }
+      }}
+      className={
+        className ??
+        'w-full bg-[#09090b] border border-white/10 rounded px-2 py-1 text-xs font-mono tabular-nums text-white focus:outline-none focus:border-[#3b82f6]/60'
+      }
+    />
+  );
+};
+
+const AXIS_STYLES = [
+  { axis: 'X', color: 'text-[#ef4444]' },
+  { axis: 'Y', color: 'text-[#22c55e]' },
+  { axis: 'Z', color: 'text-[#3b82f6]' },
+] as const;
+
+export const Vec3Input: React.FC<{
+  label: string;
+  value: Vec3;
+  disabled: boolean;
+  step?: number;
+  min?: number;
+  onChange: (next: Vec3) => void;
+}> = ({ label, value, disabled, step = 0.1, min, onChange }) => {
+  return (
+    <div className="space-y-1">
+      <span className="block text-[11px] text-[#9aa3b5]">{label}</span>
+      <div className="grid grid-cols-3 gap-1">
+        {AXIS_STYLES.map(({ axis, color }, idx) => (
+          <label
+            key={axis}
+            className="flex items-center bg-[#09090b] border border-white/[0.08] focus-within:border-[#3b82f6]/60 rounded px-1.5 py-1 gap-1"
+          >
+            <span className={`text-[10px] font-mono font-semibold ${color}`}>{axis}</span>
+            <BufferedNumberInput
+              step={step}
+              min={min}
+              disabled={disabled}
+              ariaLabel={`${label} ${axis}`}
+              value={value[idx]}
+              onCommit={(num) => {
+                const copy: Vec3 = [value[0], value[1], value[2]];
+                copy[idx] = num;
+                onChange(copy);
+              }}
+              className="w-full bg-transparent text-xs font-mono tabular-nums text-white focus:outline-none min-w-0"
+            />
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+};

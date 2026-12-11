@@ -1,0 +1,1746 @@
+# MASTER PROMPT — NÂNG CẤP TOÀN DIỆN NOVAENGINE HIỆN CÓ
+## COMPLETE ENGINE UPGRADE, EDITOR REDESIGN & NEXT-GENERATION FEATURES
+
+### 0. NHIỆM VỤ VÀ NGUYÊN TẮC BẮT BUỘC
+
+Bạn đang làm việc với một dự án NovaEngine đã tồn tại, có mã nguồn, cấu trúc, giao diện, hệ thống và các tính năng hiện có.
+
+**NHIỆM VỤ DUY NHẤT: NÂNG CẤP DỰ ÁN NOVAENGINE HIỆN TẠI LÊN PHIÊN BẢN TỐT HƠN, HOÀN THIỆN HƠN, HIỆN ĐẠI HƠN VÀ CÓ CHẤT LƯỢNG SẢN PHẨM THỰC TẾ.**
+
+Đây không phải yêu cầu tạo một engine mới.
+
+Các nguyên tắc không được vi phạm:
+
+1. Không tạo một dự án NovaEngine khác để thay thế dự án hiện tại.
+2. Không viết lại toàn bộ engine từ đầu chỉ vì muốn thay đổi kiến trúc.
+3. Không xóa các hệ thống, giao diện, tính năng, công cụ hoặc API hiện có khi chưa xác định rõ sự cần thiết.
+4. Không làm mất dữ liệu dự án, scene, model, texture, material, script, animation, cấu hình hoặc tài nguyên cũ.
+5. Không thay đổi ngôn ngữ lập trình, framework, renderer hoặc công nghệ lõi nếu không có lý do kỹ thuật rõ ràng.
+6. Giữ lại bản sắc, tên gọi, nhận diện và trải nghiệm quen thuộc của NovaEngine.
+7. Cải tiến giao diện hiện tại thay vì thay thế toàn bộ bằng một giao diện hoàn toàn xa lạ.
+8. Mọi tính năng mới phải được kết nối với hệ thống thực tế, có thể sử dụng và kiểm thử được.
+9. Không tạo nút bấm giả, bảng điều khiển giả, tính năng chỉ để trình diễn hoặc giao diện không có chức năng.
+10. Không tự nhận tính năng đã hoàn thành khi mới chỉ có giao diện, mockup hoặc mã nguồn chưa hoạt động.
+11. Ưu tiên sửa lỗi và cải thiện hệ thống nền tảng trước khi bổ sung những hệ thống phụ thuộc vào chúng.
+12. Giữ khả năng tương thích với các dự án cũ. Nếu bắt buộc phải thay đổi định dạng dữ liệu, phải có cơ chế migration và backup.
+
+Trước khi sửa mã nguồn, hãy kiểm tra toàn bộ dự án hiện tại: cấu trúc thư mục, kiến trúc engine, hệ thống editor, renderer, UI, camera, input, scene, asset, physics, animation, scripting, build system, dependency và các tính năng hiện có.
+
+Tận dụng tối đa code, module, thư viện và kiến trúc đang hoạt động. Chỉ tái cấu trúc những phần cần thiết, tránh phá vỡ các thành phần ổn định.
+
+Không được chỉ lập kế hoạch rồi dừng lại. Sau khi kiểm tra, hãy thực hiện nâng cấp theo từng giai đoạn, chạy thử, sửa lỗi và xác minh kết quả.
+
+---
+
+# PHẦN I — NÂNG CẤP TOÀN BỘ GIAO DIỆN NOVAENGINE
+
+## 1. Tối ưu giao diện Editor hiện tại
+
+Cải tiến giao diện đang có để NovaEngine trông chuyên nghiệp, hiện đại, gọn gàng và dễ sử dụng hơn, theo chất lượng của các phần mềm phát triển game chuyên nghiệp.
+
+Không được xóa bỏ nhận diện cũ. Giữ lại những yếu tố UI đang hoạt động tốt và cải tiến cách bố trí, kích thước, khoảng cách, màu sắc, trạng thái tương tác và khả năng sử dụng.
+
+Yêu cầu:
+
+- Tối ưu bố cục toàn bộ cửa sổ Editor.
+- Tối ưu kích thước và vị trí các panel.
+- Tối ưu thanh công cụ, thanh menu và thanh trạng thái.
+- Sắp xếp lại các nhóm chức năng theo mức độ sử dụng.
+- Các panel phải có thể kéo, thả, đổi vị trí, thay đổi kích thước, thu gọn, mở rộng và dock.
+- Hỗ trợ tab cho các cửa sổ công cụ.
+- Có thể lưu và khôi phục workspace.
+- Có nhiều workspace phù hợp với từng công việc như Level Design, Animation, Lighting, Scripting và UI Design.
+- Cho phép bật/tắt panel và khôi phục bố cục mặc định.
+- Tối ưu không gian của viewport để người dùng có diện tích làm việc lớn.
+- Hỗ trợ chế độ tập trung viewport và chế độ fullscreen editor.
+- Tối ưu giao diện cho màn hình có độ phân giải và tỷ lệ khác nhau.
+- Hỗ trợ DPI scaling, font scaling và kích thước điều khiển phù hợp.
+- Tránh giao diện quá nhiều nút, quá nhiều khoảng trống hoặc quá nhiều panel gây rối mắt.
+- Có tooltip giải thích các công cụ.
+- Có trạng thái hover, active, selected, disabled, loading và error rõ ràng.
+- Hỗ trợ shortcut và command search để tìm chức năng nhanh.
+- Có thể tùy chỉnh theme, màu sắc, font và độ tương phản.
+- Có thông báo lỗi dễ hiểu, không chỉ hiển thị mã lỗi kỹ thuật.
+
+Thiết kế cần nhất quán, có hệ thống phân cấp thị giác rõ ràng, thao tác mượt, không giật và không gây khó khăn cho người dùng mới.
+
+## 2. Nâng cấp NovaEngine Hub
+
+Tối ưu màn hình Hub hiện có thành trung tâm quản lý dự án.
+
+Các chức năng cần có:
+
+- Hiển thị danh sách dự án gần đây.
+- Project Card có ảnh thumbnail, tên dự án, vị trí lưu, thời gian mở gần nhất và phiên bản dự án.
+- Tìm kiếm dự án.
+- Sắp xếp theo tên, thời gian chỉnh sửa hoặc thời gian mở gần nhất.
+- Lọc theo loại dự án và trạng thái.
+- Ghim dự án yêu thích.
+- Mở dự án có sẵn.
+- Tạo dự án từ template khi chức năng này phù hợp với hệ thống hiện tại.
+- Nhập và phục hồi dự án.
+- Hiển thị dự án bị lỗi hoặc không tương thích.
+- Kiểm tra đường dẫn và tài nguyên của dự án.
+- Có khu vực thông báo cập nhật, tài liệu và hướng dẫn sử dụng.
+- Giao diện Hub phải tải nhanh, tránh tải toàn bộ tài nguyên nặng ngay khi khởi động.
+- Có trạng thái loading, empty state và error state hợp lý.
+
+Không được làm hỏng chức năng mở dự án cũ hoặc thay đổi đường dẫn dự án mà không thông báo.
+
+## 3. Nâng cấp UI Animation
+
+Thêm animation giao diện có chất lượng cao:
+
+- Chuyển cảnh giữa Hub và Editor.
+- Mở và đóng panel.
+- Hiệu ứng tab.
+- Hover và click.
+- Tooltip xuất hiện và biến mất.
+- Menu và dropdown.
+- Dialog và cửa sổ cài đặt.
+- Progress bar.
+- Loading indicator.
+- Notification.
+- Chuyển đổi trạng thái công cụ.
+- Chuyển đổi workspace.
+- Hiệu ứng chọn object trong Hierarchy và Inspector.
+
+Animation cần mềm mại, có easing hợp lý, thời gian phù hợp, không quá chậm và không gây ảnh hưởng tới hiệu suất. Cho phép tắt hoặc giảm chuyển động trong cài đặt.
+
+---
+
+# PHẦN II — ĐIỀU KHIỂN VIEWPORT BẰNG WASD VÀ CHUỘT
+
+## 4. Nâng cấp hệ thống Editor Camera Navigation
+
+Đây là tính năng quan trọng và phải được triển khai thực tế.
+
+NovaEngine cần có hệ thống điều hướng camera trong Viewport tương tự trải nghiệm của Unity Editor và Godot Editor.
+
+**Yêu cầu cốt lõi: giữ khả năng xoay camera bằng chuột và bổ sung di chuyển bằng phím WASD.**
+
+### 4.1. Chế độ Fly Navigation
+
+Khi người dùng đang focus vào Viewport và nhấn giữ chuột phải:
+
+- Giữ chuột phải để điều khiển góc nhìn camera bằng chuột.
+- Nhấn W để tiến về phía trước theo hướng camera.
+- Nhấn S để lùi lại.
+- Nhấn A để di chuyển sang trái.
+- Nhấn D để di chuyển sang phải.
+- Nhấn E để di chuyển lên.
+- Nhấn Q để di chuyển xuống.
+- Giữ Shift để tăng tốc độ di chuyển.
+- Giữ Ctrl để di chuyển chậm, chính xác.
+- Cuộn chuột giữa hoặc sử dụng cơ chế phù hợp để thay đổi tốc độ di chuyển camera.
+- Khi thả chuột phải, camera dừng nhận mouse look và con trỏ chuột được trả lại trạng thái bình thường.
+- Phím Escape phải giải phóng trạng thái capture chuột khi cần.
+
+Cách điều khiển phải tự nhiên, quen thuộc với người từng sử dụng Unity hoặc Godot.
+
+### 4.2. Điều khiển xoay camera
+
+- Mouse X điều khiển yaw.
+- Mouse Y điều khiển pitch.
+- Hỗ trợ chỉnh mouse sensitivity.
+- Hỗ trợ đảo chiều trục Y.
+- Có giới hạn pitch hợp lý để tránh lộn camera.
+- Không để camera bị xoắn hoặc mất ổn định.
+- Chuyển động chuột phải mượt nhưng không tạo độ trễ khó chịu.
+- Tránh hiện tượng camera quay quá nhanh khi vừa bắt đầu capture.
+- Không để con trỏ thoát khỏi vùng điều khiển trong lúc đang giữ chuột phải.
+
+### 4.3. Chế độ Orbit Navigation
+
+Bên cạnh Fly Navigation, phải giữ hoặc nâng cấp chế độ Orbit:
+
+- Xoay camera xung quanh object hoặc điểm đang chọn.
+- Zoom in và zoom out bằng scroll.
+- Pan bằng chuột giữa.
+- Tùy chỉnh tâm xoay.
+- Focus camera vào object đang chọn.
+- Khả năng chuyển đổi nhanh giữa Orbit và Fly.
+- Không làm mất thao tác chọn object bằng chuột trái.
+
+### 4.4. Tính năng Focus Object
+
+Khi chọn một object và nhấn F:
+
+- Camera di chuyển tới vị trí phù hợp để quan sát object.
+- Object được đặt làm tâm Orbit.
+- Hỗ trợ các object có kích thước lớn hoặc nhỏ.
+- Không để camera đi vào bên trong object một cách bất thường.
+- Có thể sử dụng lệnh Frame Selected hoặc Focus Selection.
+
+Bổ sung các lệnh:
+
+- Focus Selected.
+- Frame Selected.
+- Frame All.
+- Reset View.
+- Front View.
+- Back View.
+- Left View.
+- Right View.
+- Top View.
+- Bottom View.
+- Perspective View.
+- Orthographic View.
+
+### 4.5. Tùy chỉnh điều khiển
+
+Tạo phần Editor Navigation Settings cho phép:
+
+- Chọn Fly hoặc Orbit làm chế độ mặc định.
+- Chọn preset Unity-style, Godot-style hoặc Custom.
+- Thay đổi key binding.
+- Thay đổi mouse sensitivity.
+- Thay đổi tốc độ camera.
+- Điều chỉnh tốc độ khi giữ Shift.
+- Điều chỉnh tốc độ chậm khi giữ Ctrl.
+- Điều chỉnh camera acceleration.
+- Điều chỉnh camera smoothing.
+- Đảo chiều trục Y.
+- Đặt tốc độ zoom.
+- Bật hoặc tắt các phím điều khiển bổ sung.
+- Khôi phục cấu hình mặc định.
+
+Có thể thêm điều khiển pan, zoom, dolly và orbit bằng tổ hợp phím chuột tùy chỉnh.
+
+### 4.6. Yêu cầu xử lý Input chính xác
+
+Điều khiển camera chỉ được hoạt động khi Viewport đang được focus và đang ở đúng trạng thái điều khiển.
+
+Không được:
+
+- Di chuyển camera khi người dùng đang nhập chữ vào Text Field.
+- Làm WASD hoạt động khi người dùng đang chỉnh Script hoặc nhập tên object.
+- Gây xung đột với thao tác kéo Gizmo.
+- Gây xung đột với thao tác chọn object.
+- Gây xung đột với các shortcut khác.
+- Điều khiển nhầm camera của Game Preview.
+- Giữ trạng thái chuột bị capture sau khi thoát Viewport.
+- Tiếp tục nhận input sau khi cửa sổ bị mất focus.
+
+Tách biệt rõ Editor Camera Input và Runtime Game Input.
+
+### 4.7. Hiệu suất và chất lượng
+
+- Chuyển động camera phải mượt và ổn định.
+- Không tạo camera jitter.
+- Không tạo camera drift khi không có input.
+- Không phụ thuộc tốc độ khung hình để xác định tốc độ di chuyển.
+- Sử dụng delta time phù hợp.
+- Không tạo cấp phát bộ nhớ liên tục trong vòng lặp điều khiển.
+- Có thể kiểm soát tốc độ bằng cài đặt.
+- Kiểm thử với scene lớn, nhiều object và nhiều panel.
+
+---
+
+# PHẦN III — RENDERER VÀ ĐỒ HỌA
+
+## 5. Nâng cấp Rendering Architecture
+
+Nâng cấp renderer hiện tại theo hướng hiện đại, có khả năng mở rộng và tối ưu.
+
+Tùy kiến trúc đang có, cải tiến hoặc bổ sung:
+
+- Forward Rendering.
+- Deferred Rendering.
+- Forward+ hoặc Clustered Rendering.
+- GPU Instancing.
+- Batching.
+- Frustum Culling.
+- Occlusion Culling.
+- Level of Detail.
+- Dynamic Resolution.
+- Render Target Management.
+- Render Graph nếu phù hợp.
+- GPU Resource Management.
+- Shader Compilation Cache.
+- Shader Hot Reload.
+- Render Pipeline Configuration.
+- Post Processing Pipeline.
+
+Không bắt buộc triển khai tất cả bằng một phương thức duy nhất. Hãy chọn giải pháp phù hợp với renderer hiện có và khả năng tương thích của dự án.
+
+## 6. Realistic HDR Lighting Framework
+
+Nâng cấp mạnh hệ thống ánh sáng với mục tiêu tạo ánh sáng tự nhiên, mềm mại và chân thực.
+
+Chất lượng hình ảnh cần được cải thiện rõ rệt nhưng không được lạm dụng hiệu ứng khiến hình ảnh bị cháy sáng, quá bóng, quá tương phản hoặc thiếu tự nhiên.
+
+Các hệ thống:
+
+- HDR Rendering.
+- Auto Exposure.
+- Manual Exposure.
+- Tone Mapping.
+- ACES hoặc AgX nếu phù hợp.
+- Physically Based Lighting.
+- Image Based Lighting.
+- Environment Lighting.
+- Global Illumination.
+- Screen Space Global Illumination nếu khả thi.
+- Ambient Occlusion.
+- Screen Space Reflections.
+- Reflection Probe.
+- Reflection Capture.
+- Soft Shadows.
+- Contact Shadows.
+- Shadow Filtering.
+- Shadow Cascades.
+- Volumetric Fog nếu phù hợp.
+- Light Baking.
+- Mixed Lighting.
+- Realtime Lighting.
+- Light Probe.
+- Sky Lighting.
+- Sun and Moon Lighting.
+
+### 6.1. Chất lượng ánh sáng
+
+Ánh sáng cần có:
+
+- Bóng đổ mềm, tự nhiên.
+- Hướng sáng hợp lý.
+- Độ sáng môi trường cân bằng.
+- Phản xạ vừa phải.
+- Bề mặt vật liệu phản ứng với ánh sáng đúng cách.
+- Vùng sáng và vùng tối có chuyển tiếp tự nhiên.
+- Hạn chế các lỗi shadow acne và shadow peter-panning.
+- Hạn chế flickering, banding và noise.
+- Kiểm soát chính xác exposure.
+- Không để ánh sáng bị cháy trắng.
+- Không để vùng tối mất hết chi tiết.
+
+Giữ được chất lượng hiển thị phù hợp với phong cách đồ họa của từng dự án, không ép tất cả dự án phải theo phong cách photorealistic.
+
+## 7. Lighting Control Panel
+
+Nâng cấp hoặc tích hợp bảng điều khiển ánh sáng trong Editor.
+
+Các thông số cần có:
+
+- Environment Intensity.
+- Light Intensity.
+- Light Color.
+- Color Temperature.
+- Exposure.
+- Ambient Intensity.
+- Shadow Softness.
+- Shadow Quality.
+- Reflection Intensity.
+- Reflection Quality.
+- Ambient Occlusion Intensity.
+- Global Illumination Quality.
+- Fog Density.
+- Fog Color.
+- Sun Direction.
+- Light Range.
+- Light Attenuation.
+- Contact Shadow.
+- Bloom Intensity.
+
+Có thể xem trước các thay đổi trực tiếp trong Viewport.
+
+Tạo các preset:
+
+- Performance.
+- Balanced.
+- High Quality.
+- Ultra Realistic.
+
+Cho phép người dùng tùy chỉnh từng tham số, lưu preset riêng và khôi phục thiết lập mặc định.
+
+## 8. Post Processing
+
+Nâng cấp hệ thống hậu kỳ:
+
+- Bloom.
+- Color Grading.
+- Contrast.
+- Saturation.
+- White Balance.
+- Vignette.
+- Depth of Field.
+- Motion Blur.
+- Chromatic Aberration.
+- Film Grain.
+- Lens Effects.
+- Exposure Compensation.
+
+Mỗi hiệu ứng có thể bật/tắt độc lập, có kiểm soát chất lượng và giới hạn hiệu suất.
+
+Không bật tất cả hiệu ứng theo mặc định.
+
+---
+
+# PHẦN IV — MATERIAL VÀ SHADER
+
+## 9. Material Editor
+
+Cải tiến hệ thống vật liệu:
+
+- PBR Material.
+- Base Color.
+- Metallic.
+- Roughness.
+- Specular.
+- Normal Map.
+- Height Map.
+- Ambient Occlusion Map.
+- Emission.
+- Opacity.
+- Texture Tiling.
+- Texture Offset.
+- UV Controls.
+- Material Preview.
+- Material Instance.
+- Material Library.
+- Material Preset.
+- Material Validation.
+
+Có khả năng chỉnh sửa vật liệu trực tiếp và xem kết quả trong Viewport theo thời gian thực.
+
+## 10. Shader Graph
+
+Xây dựng hoặc nâng cấp Shader Graph dạng node-based.
+
+Yêu cầu:
+
+- Tạo node.
+- Nối node.
+- Xóa node.
+- Di chuyển node.
+- Phóng to và thu nhỏ canvas.
+- Tìm kiếm node.
+- Nhóm node.
+- Tạo node tùy chỉnh.
+- Kiểm tra kết nối không hợp lệ.
+- Hiển thị lỗi shader dễ hiểu.
+- Preview shader.
+- Compile shader.
+- Lưu và tải graph.
+- Hot reload.
+- Quản lý shader dependency.
+
+Các node cơ bản:
+
+- Math.
+- Vector.
+- Color.
+- Texture.
+- UV.
+- Normal.
+- Fresnel.
+- Noise.
+- Time.
+- Lighting.
+- PBR.
+- Surface Output.
+
+Shader Graph phải tạo được shader thực sự, không chỉ là giao diện kéo thả.
+
+---
+
+# PHẦN V — SCENE, TERRAIN VÀ OPEN WORLD
+
+## 11. Terrain Editor
+
+Nâng cấp hệ thống tạo và chỉnh sửa địa hình.
+
+Các công cụ:
+
+- Sculpt.
+- Raise.
+- Lower.
+- Smooth.
+- Flatten.
+- Paint.
+- Erosion.
+- Noise.
+- Terrain Layer.
+- Heightmap Import.
+- Heightmap Export.
+- Terrain Material.
+- Terrain Texture.
+- Grass Painting.
+- Tree Painting.
+- Vegetation Placement.
+- Terrain LOD.
+- Terrain Collision.
+- Terrain Chunking.
+
+Cho phép chỉnh sửa trực tiếp, undo/redo, lưu scene và quản lý dữ liệu địa hình.
+
+## 12. World Building Tools
+
+Bổ sung công cụ xây dựng thế giới:
+
+- Procedural Generation.
+- Object Placement.
+- Scatter Tool.
+- Foliage Tool.
+- Decal Placement.
+- Road Tool.
+- River Tool.
+- Landscape Editing.
+- Environment Painting.
+- World Composition.
+- Prefab Placement.
+- Scene Composition.
+- World Partition nếu phù hợp.
+
+## 13. Open World Streaming
+
+Nâng cấp khả năng quản lý scene lớn:
+
+- World Chunk.
+- Level Streaming.
+- Asynchronous Loading.
+- Asynchronous Unloading.
+- Distance-Based Loading.
+- LOD Streaming.
+- Texture Streaming.
+- Asset Streaming.
+- Scene Visibility.
+- Memory Budget.
+- Streaming Debugger.
+- World Partition hoặc giải pháp tương đương.
+
+Đảm bảo việc tải và giải phóng tài nguyên không gây giật nghiêm trọng.
+
+## 14. Water, Weather và Nature System
+
+Bổ sung hệ thống môi trường:
+
+**Water System**
+- Ocean.
+- Lake.
+- River.
+- Water Surface.
+- Wave Simulation.
+- Water Material.
+- Refraction.
+- Reflection.
+- Water Depth.
+- Water Interaction.
+- Water Physics nếu phù hợp.
+
+**Weather System**
+- Rain.
+- Snow.
+- Fog.
+- Wind.
+- Storm.
+- Cloud.
+- Day and Night.
+- Weather Transition.
+- Dynamic Sky.
+
+**Nature System**
+- Grass.
+- Trees.
+- Plants.
+- Wind Animation.
+- Foliage LOD.
+- Vegetation Instancing.
+- Foliage Painting.
+- Procedural Vegetation.
+
+Các hiệu ứng phải có mức chất lượng có thể điều chỉnh và không làm giảm hiệu suất quá mức.
+
+---
+
+# PHẦN VI — ANIMATION VÀ CHARACTER
+
+## 15. Animation Editor
+
+Đây là một trong các hệ thống cần được nâng cấp mạnh.
+
+Xây dựng Animation Editor chuyên nghiệp, dễ thao tác và có thể sử dụng thực tế.
+
+Các thành phần:
+
+- Timeline.
+- Keyframe.
+- Animation Track.
+- Curve Editor.
+- Graph Editor.
+- Animation Preview.
+- Playback Controls.
+- Timeline Scrubbing.
+- Frame Control.
+- Animation Clip.
+- Animation Events.
+- Loop Settings.
+- Speed Control.
+- Animation Blending.
+
+Cho phép tạo, chỉnh sửa, phát lại và lưu animation.
+
+## 16. Advanced Animation System
+
+Bổ sung:
+
+- Animation State Machine.
+- Blend Tree.
+- 1D Blend.
+- 2D Blend.
+- Animation Layer.
+- Masked Animation.
+- Inverse Kinematics.
+- IK Constraints.
+- Foot Placement.
+- Look At.
+- Aim Constraint.
+- Two Bone IK.
+- Full Body IK nếu khả thi.
+- Root Motion.
+- Motion Retargeting.
+- Skeleton Retargeting.
+- Animation Compression.
+- Animation LOD.
+- Pose Blending.
+- Procedural Animation.
+- Animation Rigging.
+- Animation Debugger.
+
+Hỗ trợ nhân vật, skeleton, bone hierarchy, rig và animation từ những nguồn tài nguyên tương thích.
+
+## 17. Character System
+
+Nâng cấp hệ thống nhân vật:
+
+- Character Controller.
+- Character Collision.
+- Movement.
+- Jump.
+- Crouch.
+- Sprint.
+- Climb nếu phù hợp.
+- Camera Follow.
+- Camera Collision.
+- Character Physics.
+- Character Animation.
+- Animation State Integration.
+- Input Mapping.
+
+Tách riêng hệ thống điều khiển nhân vật trong game khỏi hệ thống điều hướng camera của Editor.
+
+---
+
+# PHẦN VII — PHYSICS VÀ COLLISION
+
+## 18. Advanced Physics System
+
+Nâng cấp hệ thống vật lý theo khả năng của engine hiện tại.
+
+Bao gồm:
+
+- Rigid Body.
+- Static Body.
+- Dynamic Body.
+- Kinematic Body.
+- Collider.
+- Box Collider.
+- Sphere Collider.
+- Capsule Collider.
+- Mesh Collider.
+- Collision Layers.
+- Collision Matrix.
+- Collision Events.
+- Trigger.
+- Raycast.
+- Shape Cast.
+- Sweep Test.
+- Overlap Test.
+- Continuous Collision Detection.
+- Physics Materials.
+- Friction.
+- Restitution.
+- Gravity.
+- Constraints.
+- Joint.
+- Hinge Joint.
+- Fixed Joint.
+- Spring Joint.
+- Character Controller.
+- Physics Debug Draw.
+- Physics Debugger.
+
+Yêu cầu:
+
+- Xử lý collision đáng tin cậy.
+- Hạn chế xuyên vật thể.
+- Tối ưu khi có nhiều rigid body.
+- Có cấu hình physics timestep.
+- Tách physics simulation khỏi FPS rendering.
+- Có khả năng debug collision.
+- Xử lý chính xác việc đồng bộ transform giữa physics và scene.
+
+---
+
+# PHẦN VIII — AI VÀ GAMEPLAY FRAMEWORK
+
+## 19. AI System
+
+Bổ sung hệ thống AI cho game:
+
+- Finite State Machine.
+- Behavior Tree.
+- Blackboard.
+- Navigation Mesh.
+- Pathfinding.
+- A*.
+- Waypoint.
+- Steering Behavior.
+- Obstacle Avoidance.
+- Line of Sight.
+- AI Perception.
+- Patrol.
+- Follow.
+- Flee.
+- Chase.
+- Decision Making.
+- AI Debugger.
+- AI Visualization.
+
+Các hệ thống phải có thể kết nối với Character, Physics, Scene và Gameplay.
+
+## 20. Gameplay Framework
+
+Cải tiến cấu trúc phát triển gameplay:
+
+- Entity Component System hoặc kiến trúc tương đương nếu phù hợp.
+- Component Architecture.
+- Game Object Lifecycle.
+- Entity Lifecycle.
+- Event System.
+- Message System.
+- Input System.
+- Gameplay Tag.
+- Scene Transition.
+- Level Management.
+- Spawn System.
+- Object Pooling.
+- Save and Load.
+- Game State.
+- Game Mode.
+- Game Rules.
+- Checkpoint System.
+
+Hỗ trợ tạo gameplay theo cách có cấu trúc, dễ mở rộng và dễ debug.
+
+## 21. Visual Scripting
+
+Xây dựng hệ thống lập trình bằng node:
+
+- Event Node.
+- Logic Node.
+- Math Node.
+- Variable Node.
+- Branch.
+- Loop.
+- Function.
+- Custom Node.
+- Game Object Reference.
+- Component Access.
+- Physics Node.
+- Animation Node.
+- AI Node.
+- Scene Node.
+- Input Node.
+- Debug Node.
+
+Hỗ trợ:
+
+- Kéo thả node.
+- Kết nối node.
+- Biến.
+- Function.
+- Event.
+- Comment.
+- Group.
+- Search.
+- Debug.
+- Breakpoint.
+- Execution Flow.
+- Error Validation.
+- Save/Load Graph.
+
+Visual Scripting phải kết nối với gameplay framework thực tế.
+
+---
+
+# PHẦN IX — UI GAME VÀ INPUT FRAMEWORK
+
+## 22. UI Framework cho Game
+
+Nâng cấp hệ thống tạo giao diện trong game:
+
+- Canvas.
+- Panel.
+- Button.
+- Text.
+- Image.
+- Input Field.
+- Slider.
+- Checkbox.
+- Progress Bar.
+- Scroll View.
+- Layout Group.
+- Grid Layout.
+- Anchor.
+- Pivot.
+- Responsive Layout.
+- UI Animation.
+- UI Event.
+- UI Navigation.
+- UI Theme.
+- Font Management.
+- Localization.
+
+Hỗ trợ giao diện thích ứng với nhiều tỷ lệ màn hình và độ phân giải.
+
+## 23. Input System
+
+Cải tiến input framework:
+
+- Keyboard.
+- Mouse.
+- Gamepad.
+- Touch nếu nền tảng hỗ trợ.
+- Input Action.
+- Input Mapping.
+- Rebinding.
+- Input Context.
+- Input Priority.
+- Input Debugger.
+- Sensitivity.
+- Dead Zone.
+
+Phải tách biệt Editor Input, Game Preview Input và Runtime Input để không xảy ra xung đột.
+
+---
+
+# PHẦN X — PARTICLES, VFX VÀ CAMERA
+
+## 24. Particle System
+
+Nâng cấp hệ thống hạt:
+
+- Emitter.
+- Particle Lifetime.
+- Spawn Rate.
+- Velocity.
+- Gravity.
+- Color Over Lifetime.
+- Size Over Lifetime.
+- Rotation.
+- Noise.
+- Collision.
+- Burst.
+- Shape.
+- Trails.
+- Sub Emitters.
+- Particle Material.
+- Particle Preview.
+- GPU Particles nếu phù hợp.
+
+## 25. VFX Graph
+
+Xây dựng hoặc nâng cấp hệ thống VFX dạng node.
+
+Hỗ trợ:
+
+- Spawn.
+- Initialize.
+- Update.
+- Output.
+- Particle Simulation.
+- Noise.
+- Forces.
+- Collision.
+- Events.
+- Curves.
+- Parameters.
+- Preview.
+
+Có thể tạo các hiệu ứng như lửa, khói, bụi, tia sáng, phép thuật và hiệu ứng môi trường.
+
+## 26. Camera System
+
+Bổ sung hệ thống camera trong game:
+
+- Perspective Camera.
+- Orthographic Camera.
+- Follow Camera.
+- Orbit Camera.
+- First Person Camera.
+- Third Person Camera.
+- Camera Shake.
+- Camera Blend.
+- Camera Transition.
+- Camera Collision.
+- Camera Constraint.
+- Cinematic Camera.
+- Camera Timeline.
+- Depth of Field.
+- Camera Debugger.
+
+Phân biệt rõ Editor Camera và các camera trong scene game.
+
+---
+
+# PHẦN XI — AUDIO VÀ CINEMATIC
+
+## 27. Audio Engine
+
+Nâng cấp hệ thống âm thanh:
+
+- Audio Source.
+- Audio Listener.
+- 2D Audio.
+- 3D Spatial Audio.
+- Distance Attenuation.
+- Volume.
+- Pitch.
+- Audio Mixer.
+- Audio Group.
+- Reverb.
+- Spatialization.
+- Audio Effects.
+- Audio Compression.
+- Audio Streaming.
+- Audio Preview.
+- Audio Profiler.
+
+## 28. Cinematic Tools
+
+Bổ sung:
+
+- Timeline Sequencer.
+- Camera Track.
+- Animation Track.
+- Audio Track.
+- Event Track.
+- Cutscene.
+- Camera Transition.
+- Scene Transition.
+- Cinematic Preview.
+- Keyframe Editor.
+
+---
+
+# PHẦN XII — ASSET PIPELINE
+
+## 29. Asset Management
+
+Nâng cấp Asset Browser và quy trình quản lý tài nguyên.
+
+Hỗ trợ tùy theo khả năng tương thích của hệ thống:
+
+- FBX.
+- OBJ.
+- glTF.
+- GLB.
+- PNG.
+- JPG.
+- HDR.
+- EXR.
+- WAV.
+- MP3.
+- OGG.
+- Các định dạng tài nguyên khác mà engine đang hỗ trợ.
+
+Chức năng:
+
+- Asset Import.
+- Asset Reimport.
+- Asset Preview.
+- Asset Thumbnail.
+- Asset Search.
+- Asset Filter.
+- Asset Tags.
+- Asset Metadata.
+- Asset Dependency.
+- Asset Validation.
+- Duplicate Detection.
+- Missing Asset Detection.
+- Asset Conversion.
+- Texture Compression.
+- Mesh Optimization.
+- Model Preview.
+- Material Preview.
+- Import Preset.
+
+## 30. Asset Database
+
+Nâng cấp:
+
+- Asset GUID.
+- Stable Asset ID.
+- Dependency Graph.
+- Reference Tracking.
+- Asset Registry.
+- Import Cache.
+- Thumbnail Cache.
+- Hot Reload.
+- Version Tracking.
+- Missing Reference Detection.
+- Circular Dependency Detection.
+- Safe Reimport.
+
+Đảm bảo việc di chuyển, đổi tên hoặc reimport tài nguyên không làm hỏng reference trong scene.
+
+## 31. Prefab và Scene Management
+
+Bổ sung hoặc nâng cấp:
+
+- Prefab.
+- Prefab Instance.
+- Prefab Override.
+- Nested Prefab.
+- Prefab Variant.
+- Scene Hierarchy.
+- Multi Scene Editing.
+- Scene Template.
+- Scene Validation.
+- Scene Dependency.
+- Scene Merge nếu khả thi.
+- Undo/Redo.
+- Auto Save.
+- Crash Recovery.
+
+---
+
+# PHẦN XIII — EDITOR TOOLS VÀ DEVELOPER EXPERIENCE
+
+## 32. Editor Productivity
+
+Nâng cấp trải nghiệm làm việc:
+
+- Command Palette.
+- Search Everywhere.
+- Context Menu.
+- Shortcut Manager.
+- Recent Actions.
+- Customizable Toolbar.
+- Customizable Workspace.
+- Inspector Search.
+- Hierarchy Search.
+- Asset Search.
+- Multi Selection.
+- Multi Object Editing.
+- Undo/Redo.
+- Copy/Paste Object.
+- Duplicate Object.
+- Drag and Drop.
+- Smart Snapping.
+- Grid Snapping.
+- Pivot Editing.
+- Transform Presets.
+- Local/Global Transform.
+- Tool Gizmos.
+
+## 33. Script Editor và Developer Tools
+
+Nâng cấp hệ thống viết mã:
+
+- Syntax Highlighting.
+- Code Completion.
+- Auto Indentation.
+- Error Highlighting.
+- Warning Highlighting.
+- Code Navigation.
+- Find and Replace.
+- Script Search.
+- Code Folding.
+- Debugger.
+- Breakpoint.
+- Call Stack.
+- Variable Inspection.
+- Script Reload.
+- Build Error Integration.
+- API Reference.
+
+Hỗ trợ tích hợp với IDE ngoài nếu kiến trúc cho phép.
+
+## 34. Logging và Diagnostics
+
+Bổ sung:
+
+- Console.
+- Log Categories.
+- Log Levels.
+- Warning.
+- Error.
+- Exception Trace.
+- Stack Trace.
+- Log Filtering.
+- Search Log.
+- Export Log.
+- Runtime Diagnostics.
+- Editor Diagnostics.
+- Crash Report.
+
+Thông báo lỗi phải chỉ rõ module, vị trí hoặc nguyên nhân khi có thể.
+
+---
+
+# PHẦN XIV — PROFILING VÀ HIỆU SUẤT
+
+## 35. Performance Profiler
+
+Bổ sung hệ thống profiling thực tế:
+
+- CPU Profiler.
+- GPU Profiler.
+- Memory Profiler.
+- Frame Time.
+- FPS.
+- Draw Calls.
+- Triangle Count.
+- Vertex Count.
+- Shader Compilation Time.
+- Texture Memory.
+- Mesh Memory.
+- Asset Loading Time.
+- Physics Time.
+- Animation Time.
+- Script Execution Time.
+- Garbage Collection hoặc Memory Allocation Tracking nếu phù hợp.
+- Render Pipeline Breakdown.
+
+Cho phép quan sát dữ liệu trực tiếp và tìm được phần đang gây nghẽn hiệu suất.
+
+## 36. Graphics Quality Analyzer
+
+Bổ sung công cụ đánh giá chất lượng đồ họa:
+
+- Kiểm tra texture quá lớn.
+- Phát hiện material không tối ưu.
+- Phát hiện mesh quá nhiều polygon.
+- Phân tích draw calls.
+- Kiểm tra shadow cost.
+- Phân tích shader.
+- Phân tích overdraw.
+- Phân tích memory.
+- Đề xuất LOD.
+- Đề xuất texture compression.
+- Đề xuất batching hoặc instancing.
+- Đánh giá cấu hình đồ họa hiện tại.
+
+Đề xuất tối ưu phải dựa trên dữ liệu thực tế, không đưa ra kết luận tùy tiện.
+
+## 37. Benchmark và Demo Gallery
+
+Bổ sung:
+
+- Benchmark Scene.
+- Renderer Benchmark.
+- Physics Benchmark.
+- Animation Benchmark.
+- Stress Test.
+- Memory Test.
+- Asset Loading Test.
+- Demo Gallery.
+- Performance Comparison.
+
+Dùng các scene thử nghiệm để kiểm tra chất lượng và hiệu suất sau mỗi lần nâng cấp.
+
+---
+
+# PHẦN XV — MULTIPLAYER VÀ NETWORKING
+
+## 38. Multiplayer Framework
+
+Nếu phù hợp với nền tảng và kiến trúc NovaEngine, bổ sung module networking:
+
+- Network Manager.
+- Client/Server.
+- Host.
+- Session.
+- Connection Management.
+- Network Object.
+- Object Replication.
+- State Synchronization.
+- RPC.
+- Network Events.
+- Ownership.
+- Authority.
+- Prediction.
+- Interpolation.
+- Lag Handling.
+- Network Debugger.
+- Bandwidth Monitoring.
+
+Phải có cơ chế xác thực dữ liệu và kiểm soát quyền thao tác.
+
+Networking là module có thể bật/tắt, không được làm hệ thống offline hiện tại phụ thuộc bắt buộc vào nó.
+
+---
+
+# PHẦN XVI — BUILD, EXPORT VÀ PLATFORM
+
+## 39. Build System
+
+Nâng cấp quy trình build:
+
+- Build Configuration.
+- Debug Build.
+- Release Build.
+- Development Build.
+- Target Platform.
+- Asset Packaging.
+- Resource Compression.
+- Shader Packaging.
+- Build Validation.
+- Build Logs.
+- Incremental Build.
+- Build Cache.
+- Build Profiles.
+- Reproducible Build nếu khả thi.
+
+## 40. Platform Support
+
+Mở rộng hỗ trợ nền tảng theo khả năng kiến trúc hiện tại:
+
+- Windows.
+- Linux.
+- macOS.
+- Các nền tảng khác nếu thực sự được hỗ trợ.
+
+Không được hiển thị nền tảng là hỗ trợ chính thức khi chưa có quy trình build và kiểm thử tương ứng.
+
+## 41. Project Packaging
+
+Bổ sung:
+
+- Project Export.
+- Project Import.
+- Package Validation.
+- Dependency Collection.
+- Resource Inclusion.
+- Missing Asset Check.
+- Build Preset.
+- Build Report.
+- Export Logs.
+
+---
+
+# PHẦN XVII — PLUGIN, API VÀ MỞ RỘNG
+
+## 42. Plugin Architecture
+
+Nâng cấp kiến trúc plugin để engine có thể mở rộng:
+
+- Plugin Manager.
+- Plugin Installation.
+- Plugin Enable/Disable.
+- Plugin Version.
+- Plugin Dependency.
+- Plugin Validation.
+- Plugin Permission.
+- Plugin API.
+- Plugin Documentation.
+- Plugin Error Reporting.
+- Plugin Compatibility Check.
+
+Không để plugin lỗi làm hỏng toàn bộ Editor nếu có thể cô lập lỗi.
+
+## 43. Public API và SDK
+
+Chuẩn hóa API dành cho người phát triển:
+
+- Engine API.
+- Editor API.
+- Runtime API.
+- Asset API.
+- Rendering API.
+- Physics API.
+- Animation API.
+- UI API.
+- Scripting API.
+- Plugin SDK.
+
+Có versioning rõ ràng và tài liệu hướng dẫn.
+
+---
+
+# PHẦN XVIII — ROBOTICS VÀ SIMULATION
+
+## 44. Simulation Framework
+
+Bổ sung khả năng mô phỏng kỹ thuật ở dạng module tùy chọn:
+
+- Physics Simulation.
+- Rigid Body Simulation.
+- Joint Simulation.
+- Sensor Simulation.
+- Camera Sensor.
+- Ray-Based Sensor.
+- IMU Simulation nếu phù hợp.
+- Transform Tracking.
+- Data Visualization.
+- Simulation Time Control.
+- Simulation Debugger.
+- Simulation Replay.
+
+Có thể phục vụ các dự án game, robot ảo và mô phỏng môi trường.
+
+Không để module simulation làm tăng độ phức tạp bắt buộc của các dự án game thông thường.
+
+---
+
+# PHẦN XIX — AI ASSISTANT VÀ AUTOMATION
+
+## 45. NovaEngine Assistant
+
+Nếu phù hợp với kiến trúc và tài nguyên, bổ sung trợ lý AI tùy chọn trong Editor.
+
+Các khả năng:
+
+- Giải thích lỗi.
+- Giải thích API.
+- Hướng dẫn sử dụng công cụ.
+- Tìm kiếm tài liệu.
+- Gợi ý cách sửa lỗi.
+- Phân tích log.
+- Hỗ trợ viết script.
+- Giải thích scene và asset.
+- Hỗ trợ tạo tài liệu dự án.
+- Tự động hóa tác vụ Editor có kiểm soát.
+
+AI không được tự ý xóa tài nguyên, thay đổi cấu trúc dự án hoặc thực hiện thao tác phá hủy dữ liệu mà không có sự chấp thuận của người dùng.
+
+Không được biến tính năng AI thành yêu cầu bắt buộc để NovaEngine hoạt động.
+
+---
+
+# PHẦN XX — COLLABORATION, CLOUD VÀ PROJECT MANAGEMENT
+
+## 46. Collaboration
+
+Nếu phù hợp với sản phẩm hiện tại:
+
+- Project Collaboration.
+- Version Control Integration.
+- Change Tracking.
+- Conflict Detection.
+- Project History.
+- Backup.
+- Restore.
+- File Locking nếu cần.
+- Cloud Sync tùy chọn.
+- Team Workspace.
+- Shared Asset Management.
+
+Không để cloud hoặc network trở thành phụ thuộc bắt buộc khi người dùng chỉ muốn làm việc offline.
+
+## 47. Save, Replay và Recovery
+
+Nâng cấp:
+
+- Auto Save.
+- Manual Save.
+- Backup Rotation.
+- Crash Recovery.
+- Scene Recovery.
+- Project Recovery.
+- Operation History.
+- Undo/Redo History.
+- Replay và Record các sự kiện phù hợp.
+- Recovery Report.
+
+Các thao tác ghi dữ liệu phải hạn chế nguy cơ mất hoặc làm hỏng dự án.
+
+---
+
+# PHẦN XXI — LOCALIZATION, ACCESSIBILITY VÀ UX
+
+## 48. Localization
+
+Hỗ trợ:
+
+- Language Settings.
+- Translation Files.
+- Localized UI Text.
+- Localized Tooltips.
+- Localized Errors.
+- Font Fallback.
+- Unicode.
+- Dynamic Text Layout.
+
+## 49. Accessibility
+
+Bổ sung:
+
+- Scalable UI.
+- Keyboard Navigation.
+- Tooltip.
+- High Contrast.
+- Color Customization.
+- Reduced Motion.
+- Clear Focus State.
+- Adjustable Font Size.
+
+Đảm bảo giao diện dễ sử dụng và không phụ thuộc hoàn toàn vào chuột.
+
+---
+
+# PHẦN XXII — KIẾN TRÚC VÀ CHẤT LƯỢNG PHẦN MỀM
+
+## 50. Core Architecture
+
+Rà soát và cải tiến kiến trúc bên trong NovaEngine:
+
+- Module Boundaries.
+- Dependency Management.
+- Event Lifecycle.
+- Resource Lifecycle.
+- Memory Ownership.
+- Thread Safety.
+- Error Handling.
+- Logging.
+- Configuration Management.
+- Serialization.
+- Reflection nếu phù hợp.
+- API Versioning.
+- Plugin Isolation.
+- Resource Cleanup.
+
+Tránh module phụ thuộc vòng tròn và tránh tình trạng một hệ thống phải biết quá nhiều chi tiết nội bộ của hệ thống khác.
+
+## 51. Data Integrity và Compatibility
+
+- Bảo toàn project cũ.
+- Bảo toàn scene.
+- Bảo toàn asset reference.
+- Bảo toàn material.
+- Bảo toàn animation.
+- Bảo toàn script.
+- Bảo toàn cấu hình.
+- Bảo toàn các định dạng dữ liệu đang sử dụng.
+- Có migration khi thay đổi schema.
+- Có backup trước khi chuyển đổi dữ liệu.
+- Có cảnh báo tương thích.
+- Có cơ chế khôi phục khi migration thất bại.
+
+## 52. Testing và Quality Assurance
+
+Mọi tính năng mới đều phải được kiểm tra.
+
+Bổ sung hoặc cải thiện:
+
+- Unit Tests.
+- Integration Tests.
+- System Tests.
+- UI Tests.
+- Regression Tests.
+- Performance Tests.
+- Memory Tests.
+- Asset Import Tests.
+- Scene Loading Tests.
+- Build Tests.
+- Compatibility Tests.
+- Crash Recovery Tests.
+
+Không để việc nâng cấp module này làm hỏng module khác.
+
+## 53. Release Management
+
+Bổ sung:
+
+- Version Number.
+- Release Notes.
+- Build Version.
+- API Version.
+- Compatibility Information.
+- Migration Notes.
+- Changelog.
+- Release Validation.
+- Stable Release.
+- Development Build.
+- Long-Term Support Strategy nếu phù hợp.
+
+---
+
+# PHẦN XXIII — QUY TRÌNH THỰC HIỆN NÂNG CẤP
+
+## 54. Giai đoạn 1: Kiểm tra NovaEngine hiện tại
+
+Trước tiên, hãy kiểm tra toàn bộ dự án hiện có.
+
+Lập danh sách:
+
+- Module đang hoạt động.
+- Module chưa hoàn thiện.
+- Module bị lỗi.
+- Module có thể mở rộng.
+- Hệ thống đang sử dụng.
+- Các phần UI hiện tại.
+- Renderer hiện tại.
+- Camera và Input hiện tại.
+- Các dependency.
+- Các điểm có nguy cơ gây lỗi khi nâng cấp.
+
+Không được suy đoán về cấu trúc dự án khi chưa đọc mã nguồn.
+
+## 55. Giai đoạn 2: Sửa lỗi và củng cố nền tảng
+
+Ưu tiên:
+
+- Sửa lỗi hiện có.
+- Sửa lỗi giao diện.
+- Sửa lỗi viewport.
+- Sửa lỗi input.
+- Sửa lỗi camera.
+- Sửa lỗi scene.
+- Sửa lỗi asset reference.
+- Sửa lỗi save/load.
+- Sửa lỗi renderer.
+- Cải thiện quản lý bộ nhớ.
+- Cải thiện logging và diagnostics.
+
+Không bổ sung quá nhiều tính năng mới trên một nền tảng đang lỗi.
+
+## 56. Giai đoạn 3: Nâng cấp UI và Editor Navigation
+
+Ưu tiên thực hiện:
+
+1. Tối ưu giao diện hiện tại.
+2. Nâng cấp NovaEngine Hub.
+3. Tổ chức lại workspace.
+4. Nâng cấp các panel.
+5. Bổ sung UI animation.
+6. Xây dựng hệ thống WASD + mouse camera navigation.
+7. Bổ sung Fly và Orbit.
+8. Bổ sung Focus Selected.
+9. Bổ sung Navigation Settings.
+10. Kiểm tra xung đột input.
+
+Phải đảm bảo Editor vẫn sử dụng được sau khi thay đổi UI.
+
+## 57. Giai đoạn 4: Nâng cấp đồ họa
+
+Triển khai theo khả năng nền tảng:
+
+- HDR.
+- Tone Mapping.
+- Lighting.
+- Soft Shadows.
+- Reflection.
+- Ambient Occlusion.
+- Global Illumination.
+- PBR.
+- Material Editor.
+- Shader Graph.
+- Post Processing.
+- Renderer Optimization.
+- Graphics Profiler.
+
+Mỗi bước phải có scene thử nghiệm để xác nhận chất lượng hình ảnh và hiệu suất.
+
+## 58. Giai đoạn 5: Nâng cấp hệ thống Editor và Content Creation
+
+Thực hiện:
+
+- Terrain Editor.
+- World Building.
+- Asset Pipeline.
+- Asset Database.
+- Prefab.
+- Scene Management.
+- Visual Scripting.
+- Animation Editor.
+- Physics Tools.
+- AI Tools.
+- Particle System.
+- VFX Graph.
+- Audio Tools.
+- Cinematic Tools.
+
+## 59. Giai đoạn 6: Nâng cấp hệ thống nâng cao
+
+Thực hiện khi hệ thống lõi đã đủ ổn định:
+
+- Open World Streaming.
+- Weather.
+- Water.
+- Nature.
+- Advanced Character.
+- Advanced AI.
+- Multiplayer.
+- Networking.
+- Plugin SDK.
+- Collaboration.
+- Cloud.
+- Simulation.
+- AI Assistant.
+- Marketplace hoặc Plugin Ecosystem.
+
+Đây là các module mở rộng. Chúng không được làm ảnh hưởng đến khả năng sử dụng các chức năng cốt lõi.
+
+## 60. Giai đoạn 7: Kiểm thử và hoàn thiện sản phẩm
+
+Sau khi triển khai:
+
+- Build toàn bộ project.
+- Chạy Editor.
+- Mở dự án cũ.
+- Mở scene cũ.
+- Import asset.
+- Chỉnh sửa object.
+- Save và load.
+- Thử nghiệm WASD camera.
+- Thử nghiệm mouse look.
+- Kiểm tra các phím tắt.
+- Thử nghiệm renderer.
+- Thử nghiệm animation.
+- Thử nghiệm physics.
+- Chạy profiling.
+- Chạy regression tests.
+- Sửa các lỗi được phát hiện.
+
+Chỉ xác nhận hoàn thành những phần đã thực sự chạy và kiểm thử.
+
+---
+
+# PHẦN XXIV — YÊU CẦU KHI VIẾT VÀ SỬA MÃ NGUỒN
+
+## 61. Quy tắc triển khai
+
+- Tận dụng cấu trúc và code hiện tại.
+- Không tạo nhiều module trùng chức năng.
+- Không viết lại một hệ thống đang hoạt động tốt khi không cần thiết.
+- Không tạo file rác.
+- Không để code mẫu hoặc placeholder giả làm tính năng thật.
+- Không để nút UI không có callback hoặc chức năng.
+- Không để menu hiển thị tính năng chưa được triển khai mà không đánh dấu rõ.
+- Tái sử dụng component và utility hiện có.
+- Đặt tên module, class, function và biến nhất quán.
+- Quản lý dependency rõ ràng.
+- Xử lý lỗi và giải phóng tài nguyên đúng cách.
+- Đảm bảo dữ liệu được lưu đúng.
+- Giữ API cũ khi có thể.
+- Khi cần phá vỡ API, cung cấp cách chuyển đổi.
+- Không bỏ qua lỗi compile hoặc warning quan trọng.
+- Không che giấu lỗi bằng cách vô hiệu hóa test.
+- Không sử dụng dữ liệu giả để báo cáo tính năng đã hoạt động.
+
+## 62. Yêu cầu triển khai thực tế
+
+Đối với mỗi tính năng:
+
+1. Kiểm tra module liên quan.
+2. Xác định cách tích hợp tốt nhất.
+3. Xác định các thành phần phụ thuộc.
+4. Thực hiện nâng cấp bằng code thực tế.
+5. Kết nối với UI và hệ thống hiện có.
+6. Xử lý trạng thái và lỗi.
+7. Kiểm thử chức năng.
+8. Kiểm thử hiệu suất.
+9. Kiểm tra khả năng tương thích.
+10. Cập nhật tài liệu cần thiết.
+
+Nếu một tính năng chưa thể hoàn thiện do giới hạn kỹ thuật hoặc thiếu dependency, hãy nêu rõ nguyên nhân, giữ nguyên hệ thống cũ và đề xuất phương án nâng cấp phù hợp. Không được giả vờ rằng đã hoàn thành.
+
+---
+
+# PHẦN XXV — TIÊU CHUẨN NGHIỆM THU CUỐI CÙNG
+
+NovaEngine sau khi nâng cấp phải đáp ứng các tiêu chí sau:
+
+### A. Giao diện
+- Giữ được bản sắc của giao diện gốc.
+- UI được tối ưu rõ rệt.
+- Hub chuyên nghiệp và dễ sử dụng.
+- Các panel linh hoạt.
+- Workspace có thể tùy chỉnh.
+- Animation mượt.
+- Không lỗi bố cục nghiêm trọng.
+- Không có nút giả.
+
+### B. Camera Editor
+- Giữ khả năng xoay camera bằng chuột.
+- Có thể di chuyển bằng WASD.
+- Giữ chuột phải để điều khiển góc nhìn trong Fly Navigation.
+- Hỗ trợ Q/E lên xuống.
+- Có Shift tăng tốc và Ctrl giảm tốc.
+- Có thể tùy chỉnh tốc độ và độ nhạy.
+- Có Orbit Navigation.
+- Có Focus Selected bằng phím F.
+- Không gây xung đột khi nhập văn bản.
+- Không gây xung đột với Gizmo và thao tác chọn object.
+- Chuyển động mượt, không jitter.
+
+### C. Đồ họa
+- HDR hoạt động.
+- Ánh sáng có chất lượng tốt hơn.
+- Bóng đổ mềm và tự nhiên.
+- Phản xạ được kiểm soát.
+- PBR hoạt động đúng.
+- Có các mức chất lượng đồ họa.
+- Không lạm dụng hiệu ứng.
+- Không gây lỗi render nghiêm trọng.
+
+### D. Công cụ phát triển game
+- Có quy trình quản lý scene và asset ổn định.
+- Các công cụ terrain và world building hoạt động.
+- Animation Editor có thể chỉnh sửa animation.
+- Physics có collision và debug.
+- AI có thể kết nối với gameplay.
+- Visual Scripting tạo được luồng thực thi.
+- Particle và VFX có thể preview.
+- Build System có thể tạo build thực tế.
+
+### E. Hiệu suất và độ ổn định
+- Không làm giảm hiệu suất không cần thiết.
+- Không rò rỉ tài nguyên nghiêm trọng.
+- Không crash trong các quy trình cơ bản.
+- Có profiler và diagnostics.
+- Có test.
+- Có backup và recovery.
+- Không làm hỏng project cũ.
+- Không làm hỏng dữ liệu scene và asset.
+
+### F. Tính chuyên nghiệp
+- Có tài liệu cho tính năng mới.
+- Có hướng dẫn thao tác.
+- Có danh sách API hoặc cấu hình thay đổi.
+- Có changelog.
+- Có báo cáo kiểm thử.
+- Có danh sách lỗi chưa xử lý.
+- Có hướng dẫn migration nếu cần.
+
+---
+
+# YÊU CẦU ĐẦU RA SAU KHI NÂNG CẤP
+
+Sau khi hoàn thành, hãy cung cấp:
+
+1. Tóm tắt những gì đã nâng cấp trong NovaEngine hiện tại.
+2. Danh sách file và module đã sửa.
+3. Danh sách module mới được bổ sung.
+4. Những tính năng cũ được bảo toàn.
+5. Những lỗi đã sửa.
+6. Những tính năng đã triển khai và kiểm thử thành công.
+7. Những tính năng mới chưa thể hoàn thành và lý do.
+8. Kết quả build và test thực tế.
+9. Các vấn đề hiệu suất còn tồn tại.
+10. Hướng dẫn sử dụng các tính năng mới.
+11. Hướng dẫn điều khiển Viewport bằng WASD và chuột.
+12. Các thay đổi có thể ảnh hưởng đến khả năng tương thích.
+
+## MỤC TIÊU CUỐI CÙNG
+
+Hãy biến NovaEngine hiện tại thành một game engine và editor mạnh hơn, hiện đại hơn, dễ sử dụng hơn, có hệ thống đồ họa tốt hơn, công cụ phát triển game đầy đủ hơn và kiến trúc có khả năng mở rộng lâu dài.
+
+**Không tạo NovaEngine mới. Không thay thế toàn bộ dự án. Không phá hủy giao diện gốc. Hãy nâng cấp trực tiếp NovaEngine đang tồn tại, bảo toàn những gì đang hoạt động và cải tiến từng hệ thống một cách có kiểm soát.**
+
+Ưu tiên chất lượng thực tế, tính ổn định, khả năng sử dụng và hiệu suất hơn số lượng tính năng được liệt kê.
+
+**Mọi tính năng được đánh dấu hoàn thành phải có mã triển khai thực tế, được tích hợp vào NovaEngine hiện tại và vượt qua kiểm thử tương ứng.**

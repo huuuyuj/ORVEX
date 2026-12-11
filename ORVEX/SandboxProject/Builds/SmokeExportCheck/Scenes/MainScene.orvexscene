@@ -1,0 +1,104 @@
+{
+  "version": 3,
+  "sceneName": "MainScene",
+  "environment": {
+    "mode": "DynamicDayNight",
+    "autoAdvanceTime": true,
+    "timeOfDayHours": 10.5,
+    "dayLengthSeconds": 120.0,
+    "timeScale": 1.0,
+    "sunAzimuthDeg": 38.0,
+    "fogEnabled": true,
+    "fogDensity": 0.011,
+    "fogHeightFalloff": 0.08,
+    "volumetricFogStrength": 0.34,
+    "ambientIntensity": 1.0,
+    "sunIntensityMultiplier": 1.0,
+    "exposure": 1.12,
+    "cloudCoverage": 0.38,
+    "weather": "Clear",
+    "weatherIntensity": 0.0,
+    "windDirection": [1.0, 0.0, 0.35],
+    "windSpeed": 2.8,
+    "shadows": {
+      "cascadeCount": 4,
+      "resolution": 2048,
+      "maxDistance": 90.0,
+      "cascadeSplitLambda": 0.72,
+      "softnessPCSS": 0.72,
+      "bias": 0.0004,
+      "normalBias": 0.02,
+      "contactShadows": true,
+      "contactShadowLength": 0.35
+    },
+    "postProcess": {
+      "hdrEnabled": true,
+      "bloomEnabled": true,
+      "bloomIntensity": 0.42,
+      "bloomThreshold": 1.05,
+      "bloomRadius": 0.55,
+      "ssaoIntensity": 0.45,
+      "ssaoRadius": 0.65,
+      "ssrIntensity": 0.32,
+      "giStrength": 0.48,
+      "colorSaturation": 1.06,
+      "colorContrast": 1.04,
+      "colorTemperature": 0.0
+    },
+    "water": {
+      "enabled": true,
+      "waterLevel": -0.35,
+      "waveAmplitude": 0.14,
+      "waveFrequency": 0.85,
+      "waveSpeed": 1.15,
+      "waterClarity": 0.72,
+      "foamStrength": 0.48,
+      "shallowColor": [0.08, 0.42, 0.48],
+      "deepColor": [0.02, 0.1, 0.2]
+    }
+  },
+  "entities": [
+    {
+      "id": "0000000000000101",
+      "name": "Main Camera",
+      "tag": "MainCamera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": [0, 3.2, 8.5],
+        "rotation": [-16, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "camera": {
+        "enabled": true,
+        "primary": true,
+        "fov": 55,
+        "nearClip": 0.1,
+        "farClip": 500,
+        "clearColor": [0.08, 0.09, 0.12, 1],
+        "followTargetId": null,
+        "followOffset": [0, 3.2, 7.6],
+        "followDamping": 6.5,
+        "lookAtTarget": true
+      }
+    },
+    {
+      "id": "0000000000000102",
+      "name": "Directional Light",
+      "tag": "Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": [4, 8, 4],
+        "rotation": [-48, 35, 0],
+        "scale": [1, 1, 1]
+      },
+      "directionalLight": {
+        "enabled": true,
+        "color": [1, 0.96, 0.9],
+        "intensity": 1.9,
+        "castShadows": true
+      }
+    }
+  ]
+}
