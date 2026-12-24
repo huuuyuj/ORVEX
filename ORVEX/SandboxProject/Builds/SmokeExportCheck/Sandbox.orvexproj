@@ -1,7 +1,0 @@
-{
-  "name": "Sandbox",
-  "engineVersion": "0.1.0",
-  "assetDirectory": "Assets",
-  "scenesDirectory": "Scenes",
-  "startScene": "Scenes/MainScene.orvexscene"
-}
