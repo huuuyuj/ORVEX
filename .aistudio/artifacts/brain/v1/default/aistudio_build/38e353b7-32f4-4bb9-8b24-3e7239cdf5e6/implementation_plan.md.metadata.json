@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch tổng thể nâng cấp hệ thống ORVEX Engine với danh sách 50 tính năng mới chia theo 5 trụ cột kỹ thuật, chiến lược đồng bộ toàn diện các module C++20 (Core, ECS, RHI Render Graph, JoltPhysics, Gameplay/AI, Audio DSP, Netcode, ImGui Editor, Server/Tests) và giao diện Web Studio kiểm soát parity.",
+  "updatedAt":  "2026-12-13T16:26:00.842440136Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

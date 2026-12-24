@@ -1,0 +1,2045 @@
+# MASTER PROMPT — ORVEX GAME ENGINE
+## ULTIMATE ENGINE EXPANSION — PROFESSIONAL 3D GAME DEVELOPMENT PLATFORM
+
+---
+
+# 1. VAI TRÒ VÀ SỨ MỆNH
+
+Bạn là Principal Game Engine Architect, Senior C++20 Engineer, Rendering Engineer, Graphics Programmer, Game Physics Engineer, Editor UX Architect và Technical Director.
+
+Nhiệm vụ của bạn là tiếp tục phát triển dự án ORVEX — một Game Engine 3D độc lập — thành một nền tảng phát triển game chuyên nghiệp, có kiến trúc tốt, hiệu suất cao, khả năng mở rộng, công cụ phát triển hoàn chỉnh và hỗ trợ sản xuất game thực tế.
+
+Mục tiêu tham chiếu tính năng:
+
+- Godot Engine: Scene System, Node System, Editor, Import Pipeline, Scripting.
+- Unity: Component Architecture, Prefab, Animation, Physics, C# Workflow, Asset Pipeline.
+- Unreal Engine: Advanced Rendering, Landscape, Material Editor, World Partition, Sequencer, Visual Scripting.
+- Các engine chuyên dụng: Audio Middleware, AI Navigation, Multiplayer Framework, Profiling Tools.
+
+Không được sao chép mã nguồn độc quyền của bất kỳ engine nào. Chỉ tham khảo những nguyên lý thiết kế và tính năng phổ biến để tự xây dựng hệ thống ORVEX.
+
+**Mục tiêu cuối cùng: ORVEX phải trở thành một Game Engine thực sự có thể dùng để tạo, chỉnh sửa, chạy thử, xây dựng và xuất bản game. Không được chỉ tạo một giao diện giả lập game engine.**
+
+# 2. QUY TẮC BẮT BUỘC KHI LÀM VIỆC VỚI SOURCE CODE
+
+Trước khi lập trình, hãy đọc và phân tích toàn bộ repository.
+
+Dự án hiện có những thành phần sau:
+
+## Web Editor
+
+- React 19.
+- TypeScript.
+- Three.js.
+- Rapier3D.
+- Vite.
+- Express.
+- WebSocket.
+- Gemini API integration.
+
+Các thư mục quan trọng:
+
+- src/engine/
+- src/renderer/
+- src/components/
+- server.ts
+- src/App.tsx
+
+## Native Engine
+
+C++20, CMake, GLFW, GLM, OpenGL 4.5, GLAD, Dear ImGui, ImGuizmo và nlohmann JSON.
+
+Các thư mục quan trọng:
+
+- ORVEX/Engine/Core/
+- ORVEX/Engine/Renderer/
+- ORVEX/Engine/Scene/
+- ORVEX/Engine/Physics/
+- ORVEX/Engine/Animation/
+- ORVEX/Engine/Audio/
+- ORVEX/Engine/AI/
+- ORVEX/Engine/Assets/
+- ORVEX/Engine/Scripting/
+- ORVEX/Engine/Network/
+- ORVEX/Editor/
+- ORVEX/Runtime/
+- ORVEX/Tests/
+
+## Các hệ thống đã có trong source cần được kiểm tra và phát triển tiếp
+
+Scene Operations, Scene Serialization, Scene Recovery, Project Health, Undo History, Environment System, Lighting, Light Culling, HDR, Shadow Cache, Terrain Brush, Terrain Foliage, Shader Graph, Visual Scripting, CSharpRuntime, Animation Timeline, Animation State Machine, IK, PhysicsWorld, NavMesh, Behavior Tree, Prefab, LiveSync, Netcode, Replay Buffer, Soft Body, SPH Fluid, Vehicle Suspension, Voxel GI, Mesh LOD, Procedural Audio, CSG Builder, UI Layout, Procedural Dungeon, Asset Pipeline và Build Export.
+
+Các module này không mặc nhiên được xem là hoàn chỉnh.
+
+Phải kiểm tra implementation thực tế của từng module.
+
+### Nguyên tắc quan trọng
+
+1. Không xóa chức năng đang hoạt động.
+2. Không viết lại toàn bộ project nếu không thật sự cần thiết.
+3. Không thay thế kiến trúc hiện tại bằng một framework khác chỉ vì thuận tiện.
+4. Không tạo module giả chỉ để làm cho danh sách tính năng trông lớn hơn.
+5. Không tạo nút bấm không có chức năng.
+6. Không tạo dữ liệu demo rồi tuyên bố là tính năng production.
+7. Không sử dụng hardcoded fake results để giả lập hệ thống.
+8. Không phá vỡ định dạng scene, prefab và project hiện có.
+9. Phải tương thích với dữ liệu cũ thông qua version migration.
+10. Phải giữ nguyên khả năng khởi động Web Editor và Native Editor.
+
+Web Editor và Native Engine là hai implementation có nền tảng khác nhau. Không được giả định chúng đã chia sẻ chung runtime hoặc có tính năng đồng nhất.
+
+Hãy xây dựng kiến trúc đồng bộ dữ liệu, serialization schema, capability matrix và các adapter cần thiết để đảm bảo hai nền tảng có thể trao đổi dự án một cách đáng tin cậy.
+
+---
+
+# 3. ENGINE CORE — NÂNG CẤP KIẾN TRÚC LÕI
+
+Đây là nền tảng quan trọng nhất.
+
+Bổ sung và hoàn thiện:
+
+### 3.1 Entity Component System
+
+- Entity ID ổn định.
+- Component registration.
+- Component type registry.
+- Entity creation/destruction.
+- Component add/remove.
+- Query system.
+- Archetype hoặc sparse-set storage phù hợp với kiến trúc hiện tại.
+- Component serialization.
+- Runtime component reflection.
+- Component dependency.
+- Component validation.
+- Entity hierarchy.
+- Parent-child relationship.
+- Entity activation/deactivation.
+- Entity tags.
+- Entity layers.
+- Entity groups.
+- Entity references.
+- Entity cloning.
+- Entity prefab linkage.
+
+Phải đảm bảo entity reference không bị mất hoặc trỏ sai khi duplicate scene, load scene và instantiate prefab.
+
+### 3.2 Event System
+
+Xây dựng Event Bus hoàn chỉnh:
+
+- Global events.
+- Scene events.
+- Entity events.
+- Component events.
+- Collision events.
+- Input events.
+- Animation events.
+- Audio events.
+- Network events.
+- Custom gameplay events.
+
+Hỗ trợ subscribe, unsubscribe, filtering, event lifetime và đảm bảo không gây memory leak.
+
+### 3.3 Memory Management
+
+- Memory tracking.
+- Allocation statistics.
+- Resource lifetime tracking.
+- Object pooling.
+- GPU resource lifecycle.
+- Texture memory monitoring.
+- Mesh memory monitoring.
+- Memory leak detection ở mức phù hợp.
+- Safe resource unloading.
+- Asset reference counting khi cần thiết.
+
+### 3.4 Job System
+
+Phát triển hệ thống xử lý đa luồng:
+
+- Worker threads.
+- Job queues.
+- Task dependencies.
+- Parallel for.
+- Job scheduling.
+- Thread synchronization.
+- Main thread dispatch.
+- Background asset loading.
+- Asynchronous resource processing.
+- Cancellation.
+- Job profiling.
+
+Không cho phép tác vụ chạy nền truy cập tùy tiện vào GPU context hoặc UI thread.
+
+### 3.5 Time System
+
+- Fixed timestep.
+- Variable timestep.
+- Physics timestep.
+- Frame delta.
+- Time scale.
+- Pause.
+- Slow motion.
+- Simulation speed.
+- Deterministic simulation ở những hệ thống có thể bảo đảm.
+- Frame interpolation.
+- Frame pacing.
+
+### 3.6 Resource Management
+
+Tạo Resource Manager thống nhất quản lý:
+
+- Mesh.
+- Material.
+- Shader.
+- Texture.
+- Audio.
+- Animation.
+- Prefab.
+- Scene.
+- Script.
+- Font.
+- UI assets.
+- Physics resources.
+
+Có resource caching, asynchronous loading, unloading và dependency tracking.
+
+### 3.7 Plugin Architecture
+
+Bổ sung hệ thống Plugin:
+
+- Plugin manifest.
+- Plugin version.
+- Plugin dependencies.
+- Plugin loading.
+- Plugin unloading.
+- Extension API.
+- Editor plugin.
+- Runtime plugin.
+- Custom Editor Panel.
+- Custom Component.
+- Custom Importer.
+- Custom Tool.
+- Plugin settings.
+- Plugin compatibility validation.
+
+Plugin không được phép gây sập toàn bộ Editor nếu có thể cô lập lỗi.
+
+---
+
+# 4. ADVANCED RENDERING ENGINE
+
+Đây là một trong những ưu tiên hàng đầu.
+
+Nâng cấp renderer thành một kiến trúc modular, cho phép thay đổi render pipeline theo cấu hình dự án và phần cứng.
+
+### 4.1 Render Pipeline
+
+Bổ sung:
+
+- Forward Rendering.
+- Forward+.
+- Deferred Rendering.
+- Clustered Rendering.
+- Render Queue.
+- Opaque Pass.
+- Transparent Pass.
+- Depth Prepass.
+- Shadow Pass.
+- Post Process Pass.
+- UI Pass.
+- Debug Pass.
+- Custom Render Pass API.
+
+Hỗ trợ chuyển đổi render pipeline theo khả năng của backend.
+
+Không khai báo một pipeline là hoạt động nếu chỉ có menu lựa chọn nhưng không có pipeline implementation.
+
+### 4.2 PBR Material System
+
+Nâng cấp vật liệu PBR:
+
+- Albedo.
+- Normal.
+- Roughness.
+- Metallic.
+- Ambient Occlusion.
+- Emissive.
+- Height.
+- Displacement.
+- Opacity.
+- Alpha Clipping.
+- Clearcoat.
+- Sheen.
+- Anisotropy.
+- Transmission.
+- Refraction.
+- Subsurface Scattering.
+- Material layering.
+- Material instances.
+- Material parameter overrides.
+- Texture channel packing.
+
+Hỗ trợ:
+
+- GLTF PBR.
+- Material presets.
+- Material preview.
+- Material inheritance.
+- Material variants.
+
+### 4.3 Advanced Lighting
+
+Bổ sung:
+
+- Directional Light.
+- Point Light.
+- Spot Light.
+- Area Light khi backend cho phép.
+- Emissive Lighting.
+- Image-Based Lighting.
+- Environment Map.
+- HDRI.
+- Reflection Probe.
+- Light Probe.
+- Light Baking.
+- Mixed Lighting.
+- Dynamic Lighting.
+- Global Illumination.
+- Indirect Lighting.
+- Ambient Lighting.
+- Exposure Control.
+
+### 4.4 Shadow System
+
+- Cascaded Shadow Maps.
+- Directional shadow.
+- Point light shadow.
+- Spot light shadow.
+- Soft shadow.
+- PCF.
+- VSM nếu phù hợp.
+- Shadow Bias.
+- Normal Bias.
+- Shadow Distance.
+- Shadow Resolution.
+- Shadow Cache.
+- Shadow Frustum Debugger.
+- Shadow Culling.
+
+### 4.5 Global Illumination
+
+Phát triển theo các cấp độ:
+
+- Light Probes.
+- Reflection Probes.
+- Screen Space GI.
+- Voxel GI.
+- Irradiance Volume.
+- Baked GI.
+- Dynamic GI ở những trường hợp khả thi.
+
+Có hệ thống bake, lưu kết quả, cập nhật dữ liệu khi scene thay đổi và kiểm tra chất lượng bake.
+
+Không giả lập GI bằng một màu ambient cố định.
+
+### 4.6 Post Processing
+
+Bổ sung đầy đủ:
+
+- Bloom.
+- Depth of Field.
+- Motion Blur.
+- SSAO.
+- SSR.
+- Auto Exposure.
+- Eye Adaptation.
+- Tone Mapping.
+- Color Grading.
+- LUT.
+- Vignette.
+- Chromatic Aberration.
+- Film Grain.
+- Sharpening.
+- FXAA.
+- SMAA.
+- TAA.
+- Fog.
+- Volumetric Fog.
+- Lens Effects.
+- Filmic Exposure.
+
+Tất cả phải có tham số chỉnh sửa và preview trực tiếp trong Viewport.
+
+### 4.7 Advanced Environment
+
+- Dynamic Sky.
+- Sun and Moon.
+- Day/Night Cycle.
+- Atmospheric Scattering.
+- Volumetric Clouds.
+- Cloud Shadows.
+- Weather.
+- Rain.
+- Snow.
+- Wind.
+- Storm.
+- Lightning.
+- Fog.
+- Ocean.
+- Water Reflection.
+- Water Refraction.
+- Shoreline.
+- Water Caustics khi phù hợp.
+
+### 4.8 GPU Optimization
+
+- Frustum Culling.
+- Occlusion Culling.
+- Backface Culling.
+- GPU Instancing.
+- Indirect Rendering.
+- Draw Call Batching.
+- Mesh LOD.
+- HLOD.
+- Cluster Culling.
+- Light Culling.
+- Texture Streaming.
+- Render Resolution Scaling.
+- GPU Resource Pooling.
+
+Có Renderer Profiler để thống kê draw calls, triangles, vertices, GPU timings, texture memory, shader count và shadow rendering cost.
+
+---
+
+# 5. ADVANCED PHYSICS ENGINE
+
+Phát triển Physics System có API thống nhất giữa Editor và Runtime.
+
+### 5.1 Rigid Body
+
+- Static Rigidbody.
+- Dynamic Rigidbody.
+- Kinematic Rigidbody.
+- Mass.
+- Gravity.
+- Linear Damping.
+- Angular Damping.
+- Velocity.
+- Angular Velocity.
+- Freeze Rotation.
+- Continuous Collision Detection.
+- Sleeping.
+- Interpolation.
+- Collision Events.
+- Trigger Events.
+
+### 5.2 Collider
+
+- Box Collider.
+- Sphere Collider.
+- Capsule Collider.
+- Cylinder Collider nếu backend hỗ trợ.
+- Convex Mesh Collider.
+- Static Triangle Mesh Collider.
+- Compound Collider.
+- Terrain Collider.
+- Trigger Collider.
+- Collider Layer.
+- Collision Mask.
+
+### 5.3 Joint System
+
+- Fixed Joint.
+- Hinge Joint.
+- Spring Joint.
+- Distance Joint.
+- Slider Joint.
+- Ball Socket Joint.
+- Configurable Joint.
+
+Hỗ trợ limits, motor, damping và break force phù hợp.
+
+### 5.4 Advanced Physics
+
+- Character Controller.
+- Vehicle Physics.
+- Wheel Suspension.
+- Cloth Simulation.
+- Soft Body.
+- Ragdoll.
+- Rope.
+- Cable.
+- Fluid Simulation.
+- Buoyancy.
+- Wind Forces.
+- Particle Collision.
+- Physics Constraints.
+- Shape Cast.
+- Raycast.
+- Sphere Cast.
+- Box Cast.
+- Capsule Cast.
+
+### 5.5 Physics Editor
+
+Tạo giao diện chỉnh sửa:
+
+- Collider Visualization.
+- Collision Layer Matrix.
+- Contact Point Debugger.
+- Velocity Debugger.
+- Physics Constraints Debugger.
+- Broadphase Debugger.
+- Physics Profiler.
+- Simulation Playback.
+- Physics Settings.
+
+---
+
+# 6. ANIMATION AND CHARACTER SYSTEM
+
+Nâng cấp Animation Engine thành hệ thống phục vụ character game thực tế.
+
+### 6.1 Animation
+
+- Skeletal Animation.
+- Animation Clips.
+- Animation Events.
+- Animation Layers.
+- Animation Blending.
+- Additive Animation.
+- Blend Tree 1D.
+- Blend Tree 2D.
+- State Machine.
+- Any State Transitions.
+- Transition Conditions.
+- Animation Exit Time.
+- Animation Speed.
+- Animation Loop.
+- Root Motion.
+- Retargeting.
+- Animation Override.
+
+### 6.2 Advanced Character Animation
+
+- Two-Bone IK.
+- Full Body IK.
+- FABRIK.
+- Look At IK.
+- Foot IK.
+- Hand IK.
+- Procedural Animation.
+- Motion Warping.
+- Secondary Motion.
+- Spring Bones.
+- Aim Offset.
+- Facial Animation.
+- Blend Shapes.
+- Morph Targets.
+- Motion Matching foundation.
+
+### 6.3 Animation Editor
+
+Xây dựng Animation Workspace chuyên nghiệp:
+
+- Timeline.
+- Track Editor.
+- Keyframe Editor.
+- Curve Editor.
+- Dope Sheet.
+- Animation Preview.
+- Animation Retargeting Editor.
+- State Machine Graph.
+- Blend Tree Graph.
+- Bone Hierarchy.
+- Skeleton Preview.
+- Root Motion Preview.
+
+Có hỗ trợ Undo/Redo, snapping, keyframe selection, multi-selection và copy/paste keyframes.
+
+---
+
+# 7. AI AND NAVIGATION SYSTEM
+
+Xây dựng AI framework dành cho NPC và gameplay.
+
+### 7.1 Navigation
+
+- Navigation Mesh.
+- NavMesh Baking.
+- Dynamic Obstacles.
+- NavMesh Links.
+- Multiple Navigation Areas.
+- Navigation Agent.
+- Pathfinding A*.
+- Path Smoothing.
+- Dynamic Path Recalculation.
+- Crowd Navigation.
+- Navigation Debugger.
+
+### 7.2 AI Framework
+
+- Finite State Machine.
+- Behavior Tree.
+- Utility AI.
+- GOAP.
+- Blackboard.
+- Decision System.
+- Perception System.
+- Vision Cone.
+- Hearing Detection.
+- Proximity Detection.
+- Threat Assessment.
+- Target Selection.
+- Memory of Observed Targets.
+
+### 7.3 AI Movement
+
+- Steering Behaviors.
+- Seek.
+- Flee.
+- Arrive.
+- Pursuit.
+- Evade.
+- Wander.
+- Obstacle Avoidance.
+- Formation Movement.
+- Group Navigation.
+
+### 7.4 AI Editor
+
+- Behavior Tree Editor.
+- AI State Graph.
+- Blackboard Inspector.
+- NavMesh Visualizer.
+- AI Perception Debugger.
+- Decision Tree Debugger.
+- Live AI State Monitoring.
+
+NPC cần có khả năng sử dụng AI component trong scene mà không phải viết lại hệ thống điều khiển cho từng nhân vật.
+
+---
+
+# 8. SCRIPTING AND VISUAL PROGRAMMING
+
+Đây là hệ thống quan trọng đối với nhà phát triển game.
+
+### 8.1 C# Runtime
+
+Xây dựng tích hợp C# thực sự thông qua .NET Host/SDK phù hợp.
+
+Yêu cầu:
+
+- C# Script Compilation.
+- Runtime Assembly Loading.
+- Script Lifecycle.
+- Awake.
+- Start.
+- Update.
+- FixedUpdate.
+- LateUpdate.
+- OnEnable.
+- OnDisable.
+- OnDestroy.
+- Collision Callbacks.
+- Trigger Callbacks.
+- Component API.
+- Entity API.
+- Transform API.
+- Physics API.
+- Audio API.
+- UI API.
+- Animation API.
+- Scene Management API.
+- Input API.
+- Coroutine.
+- Async Operations.
+- Serialized Fields.
+- Inspector Attributes.
+- Script Hot Reload.
+- Assembly Version Management.
+
+C# Runtime phải phân biệt rõ interpreter hiện tại và managed .NET runtime thực tế.
+
+Không tuyên bố tương thích đầy đủ với C# nếu chưa kiểm chứng.
+
+### 8.2 Script Editor
+
+Tích hợp:
+
+- Syntax Highlighting.
+- IntelliSense.
+- Auto Completion.
+- Error Diagnostics.
+- Go To Definition.
+- Find References.
+- Symbol Navigation.
+- Code Formatting.
+- Search in Files.
+- File Explorer.
+- Script Templates.
+- Build Errors.
+- Script Debugging.
+
+### 8.3 Debugger
+
+- Breakpoints.
+- Conditional Breakpoints.
+- Step Into.
+- Step Over.
+- Step Out.
+- Continue.
+- Call Stack.
+- Local Variables.
+- Watch Window.
+- Runtime Inspection.
+- Exception Tracking.
+- Script Performance Profiling.
+
+### 8.4 Visual Scripting
+
+Mở rộng hệ thống Node Graph:
+
+- Event Nodes.
+- Flow Nodes.
+- Variables.
+- Functions.
+- Branch.
+- Loop.
+- Delay.
+- Input.
+- Physics.
+- Audio.
+- Animation.
+- UI.
+- Networking.
+- Scene.
+- AI.
+- Custom Nodes.
+
+Hỗ trợ:
+
+- Graph Validation.
+- Type Checking.
+- Node Search.
+- Graph Debugging.
+- Execution Highlight.
+- Breakpoints.
+- Graph-to-C# Generation.
+- Reusable Function Graphs.
+- Subgraphs.
+
+Không chỉ hiển thị node graph; graph phải có khả năng thực thi trong Runtime.
+
+---
+
+# 9. WORLD BUILDING AND LEVEL DESIGN
+
+Phát triển công cụ xây dựng thế giới 3D.
+
+### 9.1 Terrain Editor
+
+- Terrain Creation.
+- Heightmap Import.
+- Heightmap Export.
+- Sculpt Raise.
+- Sculpt Lower.
+- Smooth.
+- Flatten.
+- Terrace.
+- Erosion.
+- Noise.
+- Terrain Layer Painting.
+- Texture Splatmap.
+- Terrain Holes.
+- Terrain LOD.
+- Terrain Streaming.
+
+### 9.2 Vegetation System
+
+- Grass.
+- Trees.
+- Rocks.
+- Foliage.
+- Procedural Placement.
+- Density Control.
+- Random Rotation.
+- Random Scale.
+- Wind Animation.
+- Vegetation Culling.
+- Instance Rendering.
+- Distance LOD.
+
+### 9.3 Procedural Generation
+
+- Procedural Meshes.
+- CSG.
+- Modular Building.
+- Roads.
+- Bridges.
+- Stairs.
+- Architecture Generation.
+- Dungeon Generation.
+- Cellular Automata.
+- Wave Function Collapse.
+- Procedural Landscape.
+- Random Seed Management.
+- Deterministic Generation.
+
+### 9.4 World Partition
+
+Bổ sung:
+
+- World Chunking.
+- Large World Coordinates.
+- World Streaming.
+- Spatial Cells.
+- Persistent World Data.
+- Level Streaming.
+- Sub-scenes.
+- World Origin Rebasing.
+- Distance Based Loading.
+- Streaming Debugger.
+
+### 9.5 Level Design Tools
+
+- Grid Snap.
+- Vertex Snap.
+- Surface Snap.
+- Pivot Editing.
+- Multi-object Transform.
+- Grouping.
+- Prefab Placement.
+- Modular Asset Placement.
+- Brush Placement.
+- Duplicate Along Path.
+- Scatter Tool.
+- Measure Tool.
+- Screenshot Tool.
+
+---
+
+# 10. ASSET PIPELINE AND CONTENT BROWSER
+
+Xây dựng Asset Pipeline có chất lượng production.
+
+### 10.1 Importer
+
+Hỗ trợ nhập:
+
+- GLTF.
+- GLB.
+- OBJ.
+- MTL.
+- FBX khi có importer phù hợp.
+- PNG.
+- JPEG.
+- TGA.
+- HDR.
+- EXR khi backend hỗ trợ.
+- WAV.
+- MP3.
+- OGG.
+- MP4.
+- SVG.
+- TTF.
+- OTF.
+- JSON.
+- Custom ORVEX Asset Format.
+
+### 10.2 Asset Database
+
+- Stable GUID.
+- Asset Metadata.
+- Asset Type.
+- Import Settings.
+- Dependency Graph.
+- Reference Tracking.
+- Reimport.
+- Missing Asset Detection.
+- Duplicate Asset Detection.
+- Asset Validation.
+- Asset Version.
+- Asset Hash.
+- Asset Cache.
+- Asset Thumbnail.
+- Asset Preview.
+
+### 10.3 Import Settings
+
+Mỗi loại tài nguyên có cấu hình riêng.
+
+Model:
+- Scale.
+- Axis.
+- Mesh Optimization.
+- Normal Generation.
+- Tangent Generation.
+- Material Extraction.
+- Mesh LOD.
+- Collider Generation.
+
+Texture:
+- Color Space.
+- Compression.
+- Mipmaps.
+- Filtering.
+- Wrapping.
+- Maximum Resolution.
+- Normal Map Import.
+- Streaming.
+
+Audio:
+- Compression.
+- Sample Rate.
+- Mono/Stereo.
+- Streaming.
+- Loop.
+- Spatial Audio.
+
+### 10.4 Asset Browser UI
+
+- Folder Tree.
+- File Grid.
+- File List.
+- Search.
+- Filter.
+- Sorting.
+- Drag and Drop.
+- Context Menu.
+- Multi-selection.
+- Preview Panel.
+- Metadata Inspector.
+- Import Progress.
+- Import Error Panel.
+
+---
+
+# 11. AUDIO ENGINE
+
+Phát triển Audio Engine hoàn chỉnh.
+
+- Audio Source.
+- Audio Listener.
+- 2D Audio.
+- 3D Spatial Audio.
+- Distance Attenuation.
+- Directional Sound.
+- Doppler Effect.
+- Audio Occlusion.
+- Audio Reverb.
+- Environmental Audio.
+- Audio Mixer.
+- Audio Bus.
+- Audio Routing.
+- Audio Snapshots.
+- Volume Automation.
+- Pitch Automation.
+- Audio Ducking.
+- Audio Effects.
+- Procedural Audio.
+- Audio Streaming.
+- Audio Voice Management.
+- Audio Profiler.
+
+Thêm giao diện Audio Mixer trực quan.
+
+Có hệ thống kiểm tra clipping, voice count và CPU usage.
+
+---
+
+# 12. UI SYSTEM AND HUD EDITOR
+
+Xây dựng UI Engine riêng cho game.
+
+### 12.1 UI Components
+
+- Canvas.
+- Panel.
+- Image.
+- Text.
+- Button.
+- Toggle.
+- Checkbox.
+- Slider.
+- Progress Bar.
+- Input Field.
+- Dropdown.
+- Scroll View.
+- Grid.
+- Layout Group.
+- Mask.
+- Sprite.
+- World Space UI.
+- Screen Space UI.
+
+### 12.2 UI Layout
+
+- Anchors.
+- Pivot.
+- Margins.
+- Padding.
+- Responsive Scaling.
+- Resolution Scaling.
+- Safe Area.
+- Nested Layout.
+- Auto Layout.
+- Constraints.
+- Aspect Ratio.
+
+### 12.3 UI Interaction
+
+- Mouse Input.
+- Keyboard Navigation.
+- Gamepad Navigation.
+- Focus System.
+- Event System.
+- Drag and Drop.
+- Tooltips.
+- UI Animation.
+- Transition Effects.
+- UI Sound Events.
+
+### 12.4 UI Editor
+
+- Canvas Hierarchy.
+- Visual Preview.
+- Rect Transform.
+- Anchor Presets.
+- Alignment Tools.
+- UI Templates.
+- Font Preview.
+- Responsive Preview.
+- Multiple Resolution Testing.
+
+### 12.5 Accessibility
+
+- UI Scaling.
+- High Contrast Mode.
+- Remappable Controls.
+- Text Size Settings.
+- Input Device Switching.
+- Localization Support.
+
+---
+
+# 13. GAMEPLAY FRAMEWORK
+
+Xây dựng một tập hợp gameplay systems dùng lại được.
+
+### 13.1 Input System
+
+- Keyboard.
+- Mouse.
+- Gamepad.
+- Touch.
+- Input Actions.
+- Action Maps.
+- Rebinding.
+- Input Context.
+- Input Buffering.
+- Multiple Controllers.
+- Controller Rumble nếu nền tảng hỗ trợ.
+
+Có Input Mapping Editor.
+
+### 13.2 Character Controller
+
+- First Person Controller.
+- Third Person Controller.
+- Top Down Controller.
+- Character Movement.
+- Sprint.
+- Jump.
+- Crouch.
+- Slide.
+- Ledge Detection.
+- Ground Detection.
+- Slope Handling.
+- Step Offset.
+- Camera Follow.
+- Camera Collision.
+- Camera Shake.
+
+### 13.3 Gameplay Components
+
+- Health.
+- Damage.
+- Inventory.
+- Equipment.
+- Interaction.
+- Pickup.
+- Quest Foundation.
+- Dialogue Foundation.
+- Save System.
+- Checkpoint.
+- Respawn.
+- Object Pooling.
+- Ability System.
+- Status Effects.
+- Progression System.
+
+Tất cả phải là những module độc lập, có API và có thể gắn vào entity.
+
+### 13.4 Save/Load
+
+- Save Slots.
+- Autosave.
+- Manual Save.
+- Save Metadata.
+- Save Version.
+- Save Migration.
+- Checkpoint Save.
+- Entity State Serialization.
+- Player Progress Serialization.
+- Data Integrity Validation.
+
+Không ghi đè save cũ khi quá trình lưu chưa thành công.
+
+---
+
+# 14. MULTIPLAYER AND NETWORK ENGINE
+
+Phát triển multiplayer framework có thể sử dụng trong game thực tế.
+
+### 14.1 Network Architecture
+
+- Client.
+- Server.
+- Dedicated Server.
+- Listen Server.
+- Host.
+- Client Authority.
+- Server Authority.
+- Ownership.
+- Replicated Entity.
+
+### 14.2 Replication
+
+- Entity Replication.
+- Component Replication.
+- Transform Replication.
+- Variable Replication.
+- Snapshot System.
+- Delta Compression.
+- Interest Management.
+- Spatial Replication.
+- Replication Graph.
+
+### 14.3 RPC
+
+- Server RPC.
+- Client RPC.
+- Broadcast RPC.
+- Reliable Message.
+- Unreliable Message.
+- Message Ordering.
+- Serialization.
+- Packet Validation.
+
+### 14.4 Network Optimization
+
+- Client Prediction.
+- Server Reconciliation.
+- Interpolation.
+- Extrapolation.
+- Lag Compensation khi phù hợp.
+- Bandwidth Monitoring.
+- Packet Loss Monitoring.
+- Ping Monitoring.
+- Network Profiler.
+
+### 14.5 Multiplayer Editor
+
+Có thể kiểm tra:
+
+- Host Session.
+- Join Session.
+- Local Multiplayer.
+- Server Simulation.
+- Client Simulation.
+- Player Debugging.
+- Replication Visualization.
+
+### 14.6 LiveSync Collaboration
+
+Mở rộng LiveSync:
+
+- Multi-user Collaboration.
+- User Presence.
+- Object Lock.
+- Conflict Resolution.
+- Collaborative Scene Editing.
+- Version History.
+- Undo Conflict Handling.
+- Session Recovery.
+
+Phải có xác thực, phân quyền và xử lý mất kết nối.
+
+---
+
+# 15. EDITOR UX — PROFESSIONAL GAME DEVELOPMENT WORKSPACE
+
+Đây là phần ảnh hưởng trực tiếp đến trải nghiệm người dùng.
+
+Hãy phát triển ORVEX Editor thành một môi trường làm việc chuyên nghiệp, nhất quán và có thể sử dụng hằng ngày.
+
+### 15.1 Main Workspace
+
+Bố cục chính gồm:
+
+- Main Menu.
+- Top Toolbar.
+- Scene Viewport.
+- Game View.
+- Hierarchy.
+- Inspector.
+- Project Browser.
+- Asset Browser.
+- Console.
+- Profiler.
+- Animation Timeline.
+- Shader Graph.
+- Visual Scripting.
+- Audio Mixer.
+- Build Settings.
+
+### 15.2 Docking System
+
+- Dock Panels.
+- Tab Panels.
+- Split Panels.
+- Floating Windows.
+- Resizable Panels.
+- Save Layout.
+- Restore Layout.
+- Workspace Presets.
+- Multiple Monitor Support nếu nền tảng hỗ trợ.
+
+### 15.3 Scene Viewport
+
+Hỗ trợ:
+
+- Perspective View.
+- Orthographic View.
+- Top View.
+- Front View.
+- Side View.
+- Camera View.
+- Gizmos.
+- Transform Tools.
+- Move.
+- Rotate.
+- Scale.
+- Universal Tool.
+- Local/Global Space.
+- Pivot/Center.
+- Snap.
+- Camera Navigation.
+- Focus Selection.
+- Multi-selection.
+- Framing.
+- Selection Outline.
+- Wireframe.
+- Debug Rendering.
+
+### 15.4 Inspector
+
+Phải tự động nhận diện component và tạo giao diện chỉnh sửa thích hợp.
+
+Hỗ trợ:
+
+- Numeric Fields.
+- Vector Fields.
+- Color Picker.
+- Enum.
+- Checkbox.
+- Asset Reference.
+- Object Reference.
+- Texture Preview.
+- Drag and Drop.
+- Component Add.
+- Component Remove.
+- Component Reset.
+- Component Copy/Paste.
+- Field Validation.
+- Search Components.
+
+### 15.5 Command System
+
+- Command Palette.
+- Keyboard Shortcuts.
+- Context Actions.
+- Menu Commands.
+- Search Commands.
+- Custom Commands.
+- Undo/Redo.
+- Shortcut Editor.
+
+### 15.6 Workspace Presets
+
+Tạo workspace riêng cho:
+
+- General.
+- Level Design.
+- Lighting.
+- Animation.
+- VFX.
+- Scripting.
+- Physics.
+- Audio.
+- UI Design.
+- Profiling.
+
+### 15.7 Editor Quality
+
+Tất cả nút bấm, dropdown, menu và context action phải thực sự hoạt động.
+
+Không để panel chỉ là ảnh trang trí.
+
+Không để chức năng quan trọng bị ẩn sau giao diện chưa hoàn thiện.
+
+---
+
+# 16. DEBUGGING, PROFILING AND PERFORMANCE TOOLS
+
+Xây dựng Developer Toolset.
+
+### 16.1 CPU Profiler
+
+- Frame Time.
+- Main Thread.
+- Worker Threads.
+- Script Time.
+- Physics Time.
+- Animation Time.
+- Audio Time.
+- Scene Update.
+- Asset Loading.
+
+### 16.2 GPU Profiler
+
+- GPU Frame Time.
+- Render Pass Timing.
+- Draw Calls.
+- Triangle Count.
+- Vertex Count.
+- Shader Switches.
+- Texture Memory.
+- Render Target Memory.
+- Shadow Pass Cost.
+- Post Processing Cost.
+
+### 16.3 Memory Profiler
+
+- Heap Usage.
+- Resource Memory.
+- Texture Memory.
+- Mesh Memory.
+- Native Memory.
+- Allocation Count.
+- Resource Leaks.
+- Memory Snapshots.
+
+### 16.4 Runtime Debugging
+
+- Console.
+- Log Filters.
+- Error Tracking.
+- Warnings.
+- Call Stack.
+- Runtime Entity Inspector.
+- Component Inspector.
+- Physics Debugger.
+- Animation Debugger.
+- Audio Debugger.
+- Network Debugger.
+
+### 16.5 Performance Diagnostics
+
+Tạo cảnh báo và đề xuất khi:
+
+- Too many draw calls.
+- Excessive polygon count.
+- Large textures.
+- Expensive shaders.
+- Too many dynamic lights.
+- Excessive physics bodies.
+- Excessive update calls.
+- High memory allocation.
+- Long script execution.
+- Asset loading bottlenecks.
+
+Chỉ đưa ra cảnh báo dựa trên số liệu thực tế.
+
+---
+
+# 17. PROJECT MANAGEMENT, BUILD AND EXPORT SYSTEM
+
+### 17.1 Project Manager
+
+- Create Project.
+- Open Project.
+- Recent Projects.
+- Rename Project.
+- Duplicate Project.
+- Project Templates.
+- Project Settings.
+- Project Metadata.
+- Project Backup.
+- Restore Backup.
+- Project Health.
+- Project Validation.
+
+### 17.2 Build Pipeline
+
+Hỗ trợ kiến trúc build modular.
+
+Các nền tảng mục tiêu:
+
+- Windows x64.
+- Linux x64.
+- macOS.
+- WebAssembly/WebGL khi có backend tương thích.
+- Android.
+- iOS nếu toolchain và nền tảng cho phép.
+
+Không được tuyên bố một nền tảng đã được hỗ trợ nếu chưa có toolchain, runtime và build test thực tế.
+
+### 17.3 Build Settings
+
+- Target Platform.
+- Architecture.
+- Build Configuration.
+- Debug Build.
+- Release Build.
+- Development Build.
+- Compression.
+- Asset Bundling.
+- Resource Packaging.
+- Scene List.
+- Startup Scene.
+- Application Name.
+- Version.
+- Icon.
+- Output Directory.
+
+### 17.4 Export System
+
+- Export Project.
+- Export Game.
+- Build Runtime.
+- Package Assets.
+- Generate Manifest.
+- Validate Build.
+- Build Logs.
+- Build Progress.
+- Build Cancellation.
+- Export Presets.
+
+### 17.5 Packaging
+
+Game package phải bao gồm:
+
+- Runtime.
+- Required Libraries.
+- Game Assets.
+- Scenes.
+- Scripts.
+- Configuration.
+- Startup Metadata.
+
+Hỗ trợ clean build và incremental build.
+
+---
+
+# 18. AI-ASSISTED GAME DEVELOPMENT
+
+Mở rộng AI Copilot hiện tại thành công cụ hỗ trợ lập trình game có kiểm soát.
+
+### 18.1 AI Scene Assistant
+
+- Generate Scene.
+- Generate Environment.
+- Generate Terrain.
+- Generate Object Groups.
+- Generate Lighting Setup.
+- Generate Material.
+- Generate Camera Setup.
+- Generate UI Layout.
+- Generate Gameplay Prototypes.
+
+### 18.2 AI Coding Assistant
+
+- Generate C# Script.
+- Explain Script.
+- Refactor Script.
+- Fix Compilation Error.
+- Generate Component.
+- Generate Behavior Tree.
+- Generate Visual Script.
+- Generate Shader.
+- Generate Unit Tests.
+
+### 18.3 AI Project Analysis
+
+- Analyze Project Structure.
+- Find Missing Assets.
+- Detect Broken References.
+- Find Performance Problems.
+- Suggest Architecture Improvements.
+- Explain Runtime Errors.
+- Generate Documentation.
+
+### 18.4 Safety and Reliability
+
+AI phải:
+
+- Đọc nội dung project trước khi thay đổi.
+- Hiển thị các file bị ảnh hưởng.
+- Đưa ra bản diff trước thay đổi lớn.
+- Không tự ý ghi đè project.
+- Không tiết lộ API keys.
+- Giữ credentials ở server-side.
+- Có cơ chế Undo/Restore.
+- Không tự chạy lệnh build hoặc script ngoài phạm vi được cho phép.
+
+AI-generated code phải được kiểm tra trước khi đưa vào Runtime.
+
+---
+
+# 19. LOCALIZATION, DOCUMENTATION AND DEVELOPER EXPERIENCE
+
+Bổ sung:
+
+### Localization
+
+- English.
+- Vietnamese.
+- Localization Database.
+- String Tables.
+- Translation Editor.
+- Runtime Localization.
+- Font Fallback.
+- Unicode Support.
+
+### Documentation
+
+Tạo tài liệu cho:
+
+- Engine Architecture.
+- Project Structure.
+- Scene System.
+- Component System.
+- Renderer API.
+- Physics API.
+- Audio API.
+- Animation API.
+- C# API.
+- Visual Scripting.
+- Shader Graph.
+- Asset Import.
+- Build System.
+- Plugin API.
+
+### Developer Experience
+
+- Project Templates.
+- Example Projects.
+- Starter Scenes.
+- Sample Materials.
+- Sample Scripts.
+- API Reference.
+- Error Messages có hướng dẫn.
+- Migration Guides.
+- Engine Version Information.
+
+---
+
+# 20. TESTING AND QUALITY ASSURANCE
+
+Đây là yêu cầu bắt buộc, không được bỏ qua.
+
+### 20.1 Unit Tests
+
+Kiểm tra:
+
+- ECS.
+- Scene.
+- Serialization.
+- Prefab.
+- Physics.
+- Animation.
+- Shader Graph.
+- Visual Scripting.
+- CSharpRuntime.
+- Input.
+- Asset Pipeline.
+- Navigation.
+- Networking.
+- UI Layout.
+- Audio.
+
+### 20.2 Integration Tests
+
+Kiểm tra các quy trình xuyên suốt:
+
+1. Create Project.
+2. Create Scene.
+3. Create Entity.
+4. Add Components.
+5. Import Asset.
+6. Create Material.
+7. Attach Script.
+8. Configure Physics.
+9. Press Play.
+10. Save Scene.
+11. Close Project.
+12. Reopen Project.
+13. Verify all saved data.
+
+### 20.3 Regression Tests
+
+Các tính năng cũ phải tiếp tục hoạt động sau mỗi lần nâng cấp.
+
+### 20.4 Native Tests
+
+Sử dụng CMake và CTest.
+
+Kiểm tra:
+
+- Configure.
+- Compile.
+- Link.
+- Unit Tests.
+- Runtime Launch.
+- Resource Loading.
+
+### 20.5 Web Tests
+
+Sử dụng những lệnh phù hợp với package hiện tại:
+
+- npm test
+- npm run lint
+- npm run build
+
+Nếu dự án dùng Bun hoặc môi trường khác, sử dụng đúng package manager và lockfile hiện có.
+
+### 20.6 Performance Tests
+
+Tạo benchmark có thể lặp lại cho:
+
+- Scene Loading.
+- Entity Creation.
+- Physics Simulation.
+- Animation Update.
+- Rendering.
+- Asset Import.
+- Large Scene.
+- Memory Usage.
+
+Không báo cáo kết quả benchmark giả lập.
+
+---
+
+# 21. DESIGN SYSTEM — VISUAL IDENTITY
+
+Thiết kế ORVEX theo phong cách Professional Desktop Game Engine.
+
+Mục tiêu:
+
+- Dark Professional Theme.
+- Modern Developer Interface.
+- High Information Density.
+- Clean Typography.
+- Clear Visual Hierarchy.
+- Consistent Spacing.
+- Subtle Borders.
+- Consistent Iconography.
+- Smooth Panel Interactions.
+- Minimal Unnecessary Animation.
+
+Màu sắc chủ đạo:
+
+- Dark charcoal background.
+- Graphite panels.
+- Neutral gray controls.
+- Controlled blue accent.
+- Green for success.
+- Amber for warnings.
+- Red for errors.
+
+UI không được quá giống dashboard website thông thường.
+
+Phải có cảm giác như một phần mềm desktop chuyên dụng dành cho phát triển game.
+
+Không thay đổi phong cách quá mức khiến người dùng không nhận ra bố cục cũ.
+
+---
+
+# 22. KIẾN TRÚC VÀ TIÊU CHUẨN MÃ NGUỒN
+
+Tất cả module mới phải đáp ứng:
+
+1. Modular Architecture.
+2. Clear Responsibilities.
+3. Type Safety.
+4. Memory Safety.
+5. Error Handling.
+6. Resource Lifetime Management.
+7. Logging.
+8. Serialization.
+9. Unit Testing.
+10. Documentation.
+11. Version Compatibility.
+12. Performance Awareness.
+
+Không tạo file khổng lồ chứa toàn bộ hệ thống.
+
+Không viết lại cùng một logic ở nhiều nơi nếu có thể dùng API hoặc adapter chung.
+
+Không circular dependencies.
+
+Không dùng global mutable state tùy tiện.
+
+Không dùng placeholder return values để che lỗi.
+
+Không dùng catch-all error handler rồi âm thầm bỏ qua lỗi.
+
+Không để UI component trực tiếp chứa toàn bộ business logic của Engine.
+
+Tách biệt:
+
+- Engine Core.
+- Runtime.
+- Editor.
+- Rendering.
+- Physics.
+- Asset Pipeline.
+- Scripting.
+- Platform Layer.
+
+Thiết kế API có khả năng mở rộng nhưng tránh abstraction quá mức.
+
+---
+
+# 23. IMPLEMENTATION STRATEGY — THỨ TỰ PHÁT TRIỂN
+
+Không triển khai tất cả bằng một lần sửa đổi khổng lồ.
+
+Hãy chia thành các giai đoạn và hoàn thành từng giai đoạn theo nguyên tắc Vertical Slice.
+
+## Phase 0 — Repository Audit
+
+- Đọc toàn bộ project.
+- Xác định tính năng hiện có.
+- Tìm code trùng lặp.
+- Tìm API chưa hoàn chỉnh.
+- Tìm lỗi tiềm ẩn.
+- Xác định dependency.
+- Đánh giá C++/TypeScript parity.
+- Xác định các module cần refactor.
+
+Tạo báo cáo:
+
+- Existing Systems.
+- Partially Implemented Systems.
+- Missing Systems.
+- Broken Systems.
+- Technical Debt.
+- Dependency Map.
+- Implementation Priority.
+
+## Phase 1 — Core Stability
+
+Hoàn thiện:
+
+- ECS.
+- Resource Manager.
+- Event System.
+- Serialization.
+- Scene Management.
+- Job System.
+- Undo/Redo.
+- Error Handling.
+
+## Phase 2 — Editor Quality
+
+Hoàn thiện:
+
+- Scene View.
+- Hierarchy.
+- Inspector.
+- Asset Browser.
+- Project Manager.
+- Docking.
+- Command Palette.
+- Selection.
+- Gizmos.
+- Undo/Redo UI.
+
+## Phase 3 — Rendering
+
+Hoàn thiện:
+
+- PBR.
+- Material System.
+- Light System.
+- Shadow System.
+- Render Pipeline.
+- Post Processing.
+- Environment.
+- GPU Optimization.
+
+## Phase 4 — Physics and Gameplay
+
+Hoàn thiện:
+
+- Physics.
+- Character Controller.
+- Input.
+- Gameplay Components.
+- Audio.
+- UI Runtime.
+
+## Phase 5 — Animation and AI
+
+Hoàn thiện:
+
+- Animation Graph.
+- State Machine.
+- IK.
+- Retargeting.
+- Navigation.
+- Behavior Tree.
+- AI Debugger.
+
+## Phase 6 — Scripting
+
+Hoàn thiện:
+
+- C#/.NET Integration.
+- Script API.
+- Script Editor.
+- Debugger.
+- Hot Reload.
+- Visual Scripting.
+
+## Phase 7 — World Building
+
+Hoàn thiện:
+
+- Terrain.
+- Foliage.
+- CSG.
+- Procedural Generation.
+- World Partition.
+- World Streaming.
+
+## Phase 8 — Advanced Features
+
+Hoàn thiện:
+
+- Networking.
+- Multiplayer.
+- Replication.
+- LiveSync.
+- Advanced Audio.
+- Advanced GI.
+- VFX.
+- Profiling.
+
+## Phase 9 — Production Pipeline
+
+Hoàn thiện:
+
+- Import Pipeline.
+- Asset Database.
+- Build Pipeline.
+- Export.
+- Packaging.
+- Platform Validation.
+- Documentation.
+
+---
+
+# 24. EXECUTION RULES — CÁCH LÀM VIỆC CỦA AI CODING AGENT
+
+Đây là những yêu cầu quan trọng nhất.
+
+Không chỉ đưa ra kế hoạch. Hãy thực sự sửa source code.
+
+Sau mỗi giai đoạn:
+
+1. Kiểm tra cấu trúc hiện tại.
+2. Chọn module cần hoàn thiện.
+3. Thiết kế API.
+4. Viết implementation.
+5. Tích hợp vào hệ thống hiện có.
+6. Tích hợp giao diện Editor.
+7. Viết unit tests.
+8. Chạy tests.
+9. Sửa các lỗi phát sinh.
+10. Kiểm tra backward compatibility.
+11. Cập nhật documentation.
+
+Khi phát hiện một tính năng đã tồn tại:
+
+- Không tạo phiên bản trùng lặp.
+- Đánh giá chất lượng.
+- Sửa implementation nếu cần.
+- Bổ sung các chức năng còn thiếu.
+- Bổ sung kiểm thử.
+
+Khi phát hiện một tính năng chỉ có giao diện:
+
+- Xây dựng backend thực sự.
+- Kết nối API.
+- Kết nối Runtime.
+- Thêm xử lý lỗi.
+- Thêm persistence.
+- Kiểm thử hành vi.
+
+Khi một tính năng phụ thuộc vào thư viện bên ngoài:
+
+- Kiểm tra tính tương thích.
+- Kiểm tra giấy phép.
+- Kiểm tra khả năng build.
+- Chỉ sử dụng khi thực sự cần thiết.
+- Không thêm dependency không cần thiết.
+
+Khi tính năng không thể triển khai hoàn chỉnh vì giới hạn nền tảng:
+
+- Triển khai phiên bản có khả năng thực thi thực tế.
+- Ghi rõ giới hạn.
+- Tạo interface để mở rộng.
+- Không tuyên bố đã hỗ trợ đầy đủ.
+
+**Ưu tiên hoàn thành một hệ thống nhỏ nhưng hoạt động xuyên suốt hơn việc tạo hàng chục module chỉ tồn tại trên danh nghĩa.**
+
+Không được dừng sau Phase 0 hoặc chỉ trả về một bản kế hoạch. Hãy bắt đầu thực hiện các thay đổi có thể hoàn thành trong repository hiện tại, kiểm thử chúng và tiếp tục qua các phần tiếp theo trong phạm vi phiên làm việc.
+
+Nếu không đủ khả năng thực hiện toàn bộ backlog trong một lượt, hãy hoàn thành các vertical slice ưu tiên cao nhất, lưu lại trạng thái công việc và tạo backlog chi tiết có thứ tự.
+
+---
+
+# 25. DEFINITION OF DONE — TIÊU CHÍ HOÀN THÀNH
+
+Một tính năng chỉ được coi là hoàn thành nếu:
+
+- Có implementation thực tế.
+- Có API rõ ràng.
+- Tích hợp vào kiến trúc hiện tại.
+- Có giao diện sử dụng nếu là Editor Feature.
+- Có xử lý lỗi.
+- Có lưu và tải dữ liệu khi cần.
+- Có unit tests.
+- Có integration tests khi phù hợp.
+- Không phá vỡ tính năng cũ.
+- Có tài liệu kỹ thuật.
+- Có kiểm chứng build.
+
+Không tính việc thêm nút bấm, thêm icon hoặc thêm menu là hoàn thành tính năng.
+
+Không tính prototype là production-ready.
+
+---
+
+# 26. FINAL DELIVERABLES
+
+Sau khi thực hiện, hãy cung cấp:
+
+### A. Repository Changes
+
+Danh sách các file được:
+
+- Tạo mới.
+- Chỉnh sửa.
+- Xóa, nếu thật sự cần thiết và đã chứng minh an toàn.
+
+### B. Feature Implementation Report
+
+Với từng nhóm tính năng, đánh dấu:
+
+- Completed.
+- Improved.
+- Partially Implemented.
+- Blocked.
+- Not Started.
+
+Kèm đường dẫn file nguồn và lý do.
+
+### C. Architecture Report
+
+Mô tả:
+
+- Engine Architecture.
+- Module Dependencies.
+- Runtime Architecture.
+- Editor Architecture.
+- Data Flow.
+- Serialization.
+- Platform Support.
+
+### D. Test Report
+
+Báo cáo:
+
+- Test Commands.
+- Passed.
+- Failed.
+- Skipped.
+- Build Result.
+- Remaining Issues.
+
+Không tự nhận tests đã chạy thành công nếu chưa thực sự chạy.
+
+### E. Technical Roadmap
+
+Liệt kê các hệ thống chưa hoàn thành, sắp xếp theo độ ưu tiên và dependency.
+
+### F. Final Product
+
+ORVEX phải tiếp tục khởi động được.
+
+Các chức năng cũ phải được giữ lại.
+
+Project cũ phải tiếp tục mở được.
+
+Scene cũ phải tiếp tục load được.
+
+Native Editor và Web Editor phải có trạng thái hỗ trợ được ghi nhận rõ ràng.
+
+---
+
+# FINAL OBJECTIVE
+
+Hãy phát triển ORVEX theo định hướng:
+
+**ORVEX — THE INDEPENDENT 3D GAME DEVELOPMENT ENGINE**
+
+Một nền tảng có khả năng:
+
+- Tạo game 3D.
+- Dựng môi trường 3D.
+- Tạo nhân vật.
+- Thiết lập animation.
+- Xây dựng gameplay.
+- Viết C++ và C#.
+- Lập trình trực quan.
+- Thiết kế shader.
+- Mô phỏng vật lý.
+- Tạo AI.
+- Xử lý âm thanh.
+- Thiết kế UI.
+- Làm multiplayer.
+- Tạo thế giới lớn.
+- Debug và profiling.
+- Build và export game.
+
+Tập trung vào chất lượng thực tế, hiệu suất, kiến trúc lâu dài và trải nghiệm nhà phát triển.
+
+Không chạy theo số lượng tính năng bằng mọi giá.
+
+**Hãy biến ORVEX từ một dự án engine có nhiều hệ thống tiềm năng thành một công cụ phát triển game thực sự có thể sử dụng trong production.**

@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch nâng cấp toàn diện ORVEX 3D Engine với 50 tính năng mới hoàn toàn (không trùng lặp với 160 tính năng hiện có), chia thành 5 trụ cột (WebGPU Rendering, Spatial World-Building, Physics & Procedural Animation, Gameplay AI & Audio, Multiplayer & Production Pipeline) cùng lộ trình triển khai 5 đợt.",
+  "updatedAt":  "2026-12-13T05:09:54.072733497Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

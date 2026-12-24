@@ -1,0 +1,6 @@
+{
+  "name": "ORVEX — 3D Game Engine & Editor",
+  "description": "Independent C++20 & WebGL2 3D Game Engine, Docked Editor, Scene Serializer, and Isolated Play Mode Runtime.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

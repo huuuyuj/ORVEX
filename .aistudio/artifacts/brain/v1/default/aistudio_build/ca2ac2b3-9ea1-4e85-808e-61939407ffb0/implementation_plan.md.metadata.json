@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch nâng cấp toàn diện cho ORVEX 3D Game Engine & Editor: tổng hợp 24 lỗi thực tế đã kiểm toán (độ ổn định, WebGL/WebGPU, WebSocket đồng bộ, server lưu trữ, bảo vệ đường dẫn và giao diện), lộ trình hợp nhất 4 bảng Workbench thành Unified Studio Hub, và danh sách đầy đủ 50 tính năng mới chưa trùng lặp chia làm 5 nhóm và 3 đợt triển khai (16 + 21 + 13).",
+  "updatedAt":  "2026-12-18T06:53:27.911041519Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

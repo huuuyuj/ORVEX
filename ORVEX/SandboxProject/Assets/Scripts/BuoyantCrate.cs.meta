@@ -1,0 +1,21 @@
+{
+  "uuid": "167a336b-64b8-4a09-8344-a492163dccdd",
+  "category": "Script",
+  "importedAt": "2026-12-02T10:20:05.660Z",
+  "filterMode": "Bilinear",
+  "srgb": true,
+  "compression": "KTX2_Basis",
+  "generateMipmaps": true,
+  "maxTextureSize": 2048,
+  "generateColliders": false,
+  "scaleFactor": 1,
+  "optimizeMesh": false,
+  "generateLods": false,
+  "lod1Ratio": 0.5,
+  "lod2Ratio": 0.25,
+  "addressableAddress": "Scripts/BuoyantCrate",
+  "addressableLabels": [
+    "script"
+  ],
+  "bundleName": "core-assets.orvexbundle"
+}

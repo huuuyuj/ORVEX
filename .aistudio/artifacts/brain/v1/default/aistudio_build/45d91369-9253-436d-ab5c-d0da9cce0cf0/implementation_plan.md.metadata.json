@@ -1,0 +1,6 @@
+{
+  "summary": "Kế hoạch nâng cấp toàn diện cho ORVEX 3D Game Engine & Editor: tổng hợp danh sách các lỗi thực tế đã phát hiện và hướng sửa triệt để ở Shader Graph, Node Graph Canvas, Animation Timeline, F-Curve Graph Editor, State Machine và toán Bezier; lộ trình 60 tính năng nâng cấp mới chia thành 6 nhóm (đồ họa/shader, animation/rigging, node graph/editor UX, vật lý/thế giới, gameplay/audio/AI, pipeline/hiệu năng/xuất bản); cùng thiết kế kiến trúc kỹ thuật và thứ tự triển khai ưu tiên.",
+  "updatedAt": "2026-12-21T03:47:29.461958367Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Kế hoạch tái thiết kế toàn bộ giao diện ORVEX 3D Game Engine & Editor theo chuẩn Unreal Engine 5.5 và Unity 6 Pro: hệ thống màu graphite chuẩn công nghiệp, bố cục seam-docked với thanh tiêu đề 2 tầng, Viewport Toolbar nổi tối giản, World Outliner dạng bảng cột chuyên nghiệp, Details/Inspector có thanh kéo Vector3 RGB kiểu UE5, Content Drawer trượt (Ctrl+Space), Project Hub chuẩn studio và bảo toàn 100% tính năng hiện có.",
+  "updatedAt": "2026-12-19T09:38:35.564366270Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

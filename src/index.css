@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    /* UE5.5 Obsidian Graphite & Unity 6 Pro Neutral Ramp (<3% saturation) */
+    --orvex-bg: #111113;
+    --orvex-bg-void: #111113;
+    --orvex-bg-recess: #161619;
+    --orvex-panel: #1e1e22;
+    --orvex-bg-panel: #1e1e22;
+    --orvex-header: #26262b;
+    --orvex-surface: #28282e;
+    --orvex-elevated: #323239;
+    --orvex-input: #141417;
+
+    /* Accent & Semantic */
+    --orvex-accent: #0e76d8;
+    --orvex-cyan: #2ea3d4;
+    --orvex-play: #22a559;
+    --orvex-warn: #e59f1a;
+    --orvex-error: #dc4446;
+
+    /* Industrial Axis Colors */
+    --orvex-axis-x: #e05252;
+    --orvex-axis-y: #52b755;
+    --orvex-axis-z: #4a90e2;
+
+    /* Text Hierarchy (WCAG AA on #1e1e22) */
+    --orvex-text: #ececef;
+    --orvex-text-secondary: #a1a1aa;
+    --orvex-text-muted: #71717a;
+
+    /* Precision Structural Hairlines */
+    --orvex-border: rgba(255, 255, 255, 0.08);
+    --orvex-border-subtle: rgba(255, 255, 255, 0.05);
+    --orvex-border-strong: rgba(255, 255, 255, 0.16);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--orvex-bg-void);
+    color: var(--orvex-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  input[type="checkbox"],
+  input[type="range"] {
+    accent-color: var(--orvex-accent, #0e76d8);
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 1.5px solid color-mix(in srgb, var(--orvex-accent, #0e76d8) 85%, white 15%);
+    outline-offset: -1px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0;
+    display: none;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  select option {
+    background-color: #1e1e22;
+    color: #ececef;
+  }
+}
+
+/* ── UE5 / Unity Seam-Docked Studio Surfaces (Zero backdrop-filter over WebGL) ── */
+.studio-panel,
+.unity-glass-panel {
+  background-color: var(--orvex-bg-panel);
+  border: 1px solid var(--orvex-border);
+  box-shadow: none;
+}
+
+.studio-dock-panel {
+  background-color: var(--orvex-bg-panel);
+  border-color: var(--orvex-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.studio-floating-popover {
+  background-color: #232328;
+  border: 1px solid var(--orvex-border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.unity-glass-bar,
+.studio-viewport-pill {
+  background-color: rgba(22, 22, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.studio-well {
+  background-color: var(--orvex-input);
+  border: 1px solid var(--orvex-border);
+}
+
+.studio-ribbon {
+  background-color: var(--orvex-header);
+  border-top: 1px solid var(--orvex-border-subtle);
+  border-bottom: 1px solid var(--orvex-border);
+}
+
+.studio-splitter {
+  background-color: transparent;
+  transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-splitter:hover,
+.studio-splitter:active {
+  background-color: color-mix(in srgb, var(--orvex-accent, #0e76d8) 78%, transparent);
+}
+
+.orvex-play-frame {
+  box-shadow: inset 0 0 0 2px rgba(34, 165, 89, 0.72);
+}
+
+.orvex-pause-frame {
+  box-shadow: inset 0 0 0 2px rgba(229, 159, 26, 0.72);
+}
+
+.orvex-scale-sm {
+  font-size: 11px;
+}
+.orvex-scale-md {
+  font-size: 12px;
+}
+.orvex-scale-lg {
+  font-size: 13.5px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Precision Micro-Motion (Compositor-Only, <= 160ms) */
+@keyframes orvexModalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orvexDrawerFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.orvex-modal-enter {
+  animation: orvexModalEnter 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.orvex-drawer-enter {
+  animation: orvexDrawerFade 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.orvex-panel-transition {
+  transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] .orvex-modal-enter,
+[data-reduced-motion="true"] .orvex-drawer-enter,
+[data-reduced-motion="true"] .orvex-panel-transition {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvex-modal-enter,
+  .orvex-drawer-enter,
+  .orvex-panel-transition {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "uuid": "b68b0742-43c3-4684-a6ff-ecc46e0c4eee",
+  "category": "Material",
+  "importedAt": "2026-12-02T10:20:05.661Z",
+  "filterMode": "Bilinear",
+  "srgb": true,
+  "compression": "KTX2_Basis",
+  "generateMipmaps": true,
+  "maxTextureSize": 2048,
+  "generateColliders": false,
+  "scaleFactor": 1,
+  "optimizeMesh": false,
+  "generateLods": false,
+  "lod1Ratio": 0.5,
+  "lod2Ratio": 0.25,
+  "addressableAddress": "OrvexCopper",
+  "addressableLabels": [
+    "material"
+  ],
+  "bundleName": "core-assets.orvexbundle"
+}

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T11:40:39.765Z",
+  "bundles": {
+    "smoke-pack.orvexbundle": {
+      "version": 1,
+      "bundleName": "smoke-pack.orvexbundle",
+      "createdAt": "2026-12-08T11:40:39.764Z",
+      "totalBytes": 6728,
+      "compression": "None",
+      "entries": [
+        {
+          "address": "Prefabs/SmokeBeacon",
+          "assetPath": "Assets/Prefabs/SmokeBeacon.orvexprefab",
+          "uuid": "a8822f1c-c1f2-4f08-b335-ce170daf3331",
+          "category": "Prefab",
+          "sha256": "fdaadb4e",
+          "byteOffset": 0,
+          "byteLength": 514,
+          "labels": [
+            "prefab"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/BuoyantCrate",
+          "assetPath": "Assets/Scripts/BuoyantCrate.cs",
+          "uuid": "167a336b-64b8-4a09-8344-a492163dccdd",
+          "category": "Script",
+          "sha256": "2bad1d88",
+          "byteOffset": 514,
+          "byteLength": 585,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/Directional_Light_Idle_AnimationTrack",
+          "assetPath": "Assets/Scripts/Directional_Light_Idle_AnimationTrack.cs",
+          "uuid": "abe271bf-b46d-43f3-830c-07a53672756a",
+          "category": "Script",
+          "sha256": "c58033bf",
+          "byteOffset": 1099,
+          "byteLength": 697,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/HeroController",
+          "assetPath": "Assets/Scripts/HeroController.cs",
+          "uuid": "a46ad882-d848-468b-82fb-2d69df8665c4",
+          "category": "Script",
+          "sha256": "99835dea",
+          "byteOffset": 1796,
+          "byteLength": 922,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/OrbitCameraRig",
+          "assetPath": "Assets/Scripts/OrbitCameraRig.cs",
+          "uuid": "45473512-3025-4d62-a1f2-ca080740caa4",
+          "category": "Script",
+          "sha256": "4ffdc025",
+          "byteOffset": 2718,
+          "byteLength": 490,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/Terrain_Idle_AnimationTrack",
+          "assetPath": "Assets/Scripts/Terrain_Idle_AnimationTrack.cs",
+          "uuid": "8a2e22d4-76c7-4faa-bf8e-84d99d4bc79e",
+          "category": "Script",
+          "sha256": "8bf5df1a",
+          "byteOffset": 3208,
+          "byteLength": 676,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "Scripts/TriggerBeacon",
+          "assetPath": "Assets/Scripts/TriggerBeacon.cs",
+          "uuid": "35c11675-6773-4010-b647-ab99dfa93507",
+          "category": "Script",
+          "sha256": "980a2a1f",
+          "byteOffset": 3884,
+          "byteLength": 574,
+          "labels": [
+            "script"
+          ],
+          "dependencies": []
+        },
+        {
+          "address": "OrvexCopper",
+          "assetPath": "Assets/OrvexCopper.orvexmat",
+          "uuid": "b68b0742-43c3-4684-a6ff-ecc46e0c4eee",
+          "category": "Material",
+          "sha256": "223c2ac1",
+          "byteOffset": 4458,
+          "byteLength": 119,
+          "labels": [
+            "material"
+          ],
+          "dependencies": []
+        }
+      ]
+    }
+  },
+  "addressMap": {
+    "Prefabs/SmokeBeacon": {
+      "address": "Prefabs/SmokeBeacon",
+      "assetPath": "Assets/Prefabs/SmokeBeacon.orvexprefab",
+      "uuid": "a8822f1c-c1f2-4f08-b335-ce170daf3331",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Prefab",
+      "labels": [
+        "prefab"
+      ],
+      "dependencies": []
+    },
+    "Scripts/BuoyantCrate": {
+      "address": "Scripts/BuoyantCrate",
+      "assetPath": "Assets/Scripts/BuoyantCrate.cs",
+      "uuid": "167a336b-64b8-4a09-8344-a492163dccdd",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "Scripts/Directional_Light_Idle_AnimationTrack": {
+      "address": "Scripts/Directional_Light_Idle_AnimationTrack",
+      "assetPath": "Assets/Scripts/Directional_Light_Idle_AnimationTrack.cs",
+      "uuid": "abe271bf-b46d-43f3-830c-07a53672756a",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "Scripts/HeroController": {
+      "address": "Scripts/HeroController",
+      "assetPath": "Assets/Scripts/HeroController.cs",
+      "uuid": "a46ad882-d848-468b-82fb-2d69df8665c4",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "Scripts/OrbitCameraRig": {
+      "address": "Scripts/OrbitCameraRig",
+      "assetPath": "Assets/Scripts/OrbitCameraRig.cs",
+      "uuid": "45473512-3025-4d62-a1f2-ca080740caa4",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "Scripts/Terrain_Idle_AnimationTrack": {
+      "address": "Scripts/Terrain_Idle_AnimationTrack",
+      "assetPath": "Assets/Scripts/Terrain_Idle_AnimationTrack.cs",
+      "uuid": "8a2e22d4-76c7-4faa-bf8e-84d99d4bc79e",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "Scripts/TriggerBeacon": {
+      "address": "Scripts/TriggerBeacon",
+      "assetPath": "Assets/Scripts/TriggerBeacon.cs",
+      "uuid": "35c11675-6773-4010-b647-ab99dfa93507",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Script",
+      "labels": [
+        "script"
+      ],
+      "dependencies": []
+    },
+    "OrvexCopper": {
+      "address": "OrvexCopper",
+      "assetPath": "Assets/OrvexCopper.orvexmat",
+      "uuid": "b68b0742-43c3-4684-a6ff-ecc46e0c4eee",
+      "bundleName": "smoke-pack.orvexbundle",
+      "category": "Material",
+      "labels": [
+        "material"
+      ],
+      "dependencies": []
+    }
+  }
+}

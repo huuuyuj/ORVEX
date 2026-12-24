@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch chi tiết bằng tiếng Việt cho ORVEX gồm: báo cáo kiểm tra gốc rễ & lộ trình sửa toàn bộ lỗi nghiêm trọng ở Shader Graph, Animation/Rigging, Render Pipeline và đồng bộ Viewport/Editor; danh sách 50 tính năng nâng cấp hoàn toàn mới (đã đối chiếu loại bỏ trùng lặp với các gói tính năng hiện có); thiết kế UX/kiến trúc kèm sơ đồ luồng xử lý và kế hoạch kiểm thử tự động theo từng đợt.",
+  "updatedAt":  "2026-12-23T16:14:36.777663306Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
